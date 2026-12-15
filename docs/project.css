@@ -153,3 +153,26 @@
   .pd-pager-link.is-next{grid-column:1}
   .pd-footer{flex-direction:column}
 }
+
+/* v2 format additions: data & model tables, retro 3-col, role, todo marker */
+.pd-table-wrap{margin-top:28px;overflow-x:auto}
+.pd-table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.7;color:var(--pd-text)}
+.pd-table caption{caption-side:bottom;text-align:left;padding-top:10px;font-size:13px;color:var(--pd-mute)}
+.pd-table th,.pd-table td{padding:12px 14px;border-bottom:1px solid var(--pd-rule);text-align:left;vertical-align:top;word-break:keep-all}
+.pd-table thead th{font-size:13px;font-weight:700;color:var(--pd-label);border-bottom:1.5px solid var(--pd-text)}
+.pd-table td.num,.pd-table th.num{text-align:right;font-variant-numeric:tabular-nums}
+.pd-table tr.is-ours td{font-weight:700;color:var(--primary)}
+.pd-retro.is-3{grid-template-columns:repeat(3,1fr);gap:40px}
+.pd-retro>div:last-child h3{color:var(--primary)}
+.pd-retro>div+div h3{color:var(--pd-label)}
+.pd-retro.is-3>div:last-child h3,.pd-retro>div:last-child h3{color:var(--primary)}
+.pd-retro ul{margin:0;padding-left:18px}
+.pd-retro li{font-size:16px;line-height:1.85;color:var(--pd-text);margin-bottom:8px;word-break:keep-all}
+.pd-role b{color:var(--primary)}
+.pd-step.is-try h4{color:var(--pd-label)}
+.pd-todo{background:#FEF3C7;color:#92400E;padding:1px 6px;border-radius:3px;font-size:.92em;font-weight:700}
+@media(max-width:760px){.pd-retro.is-3{grid-template-columns:1fr;gap:32px}.pd-retro li{font-size:15px}.pd-table{font-size:14px}}
+.pd-retro ul{list-style:none;padding:0}
+.pd-retro li{position:relative;padding-left:16px}
+.pd-retro li::before{content:"–";position:absolute;left:0;color:var(--pd-mute)}
+.pd-section p+.pd-info,.pd-section p+.pd-table-wrap{margin-top:32px}

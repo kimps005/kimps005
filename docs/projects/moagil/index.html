@@ -45,72 +45,94 @@
     <div class="pd-layout">
       <nav class="pd-toc" aria-label="목차">
         <p>CONTENTS</p>
-        <ol><li><a href="#summary"><b>01</b>한눈에 보기</a></li><li><a href="#overview"><b>02</b>프로젝트 개요</a></li><li><a href="#architecture"><b>03</b>시스템 아키텍처</a></li><li><a href="#features"><b>04</b>주요 기능 개발</a></li><li><a href="#decisions"><b>05</b>기술적 의사결정</a></li><li><a href="#troubleshooting"><b>06</b>트러블슈팅</a></li><li><a href="#retrospective"><b>07</b>회고 · 개선 방향</a></li></ol>
+        <ol><li><a href="#overview"><b>01</b>프로젝트 개요</a></li><li><a href="#architecture"><b>02</b>시스템 아키텍처</a></li><li><a href="#model"><b>03</b>핵심 로직</a></li><li><a href="#features"><b>04</b>핵심 구현</a></li><li><a href="#decisions"><b>05</b>기술적 의사결정</a></li><li><a href="#troubleshooting"><b>06</b>트러블슈팅</a></li><li><a href="#retrospective"><b>07</b>회고</a></li></ol>
       </nav>
       <div class="pd-content">
-        <section class="pd-section" id="summary" aria-labelledby="summary-title">
-          <h2 id="summary-title">한눈에 보기</h2>
-          <dl class="pd-tldr"><div class="pd-tldr-row is-problem"><dt>문제</dt><dd>동승자가 최대 4명이면 하차 순서가 24가지입니다. 순서마다 길찾기 API를 부르면 호출량과 비용이 커지고, 여러 동승자가 동시에 등록하면 정원·경로가 꼬일 수 있었습니다.</dd></div><div class="pd-tldr-row is-solution"><dt>해결</dt><dd>시간·거리 행렬을 지점 수만큼만 조회해 로컬에서 순열을 비교하고, 트랜잭션 락·버전 비교로 동시 등록·수정 정합성을 보장했습니다.</dd></div><div class="pd-tldr-row is-result"><dt>결과</dt><dd>순서 비교 외부 호출을 24회에서 행렬 요청 5회로 줄였고, 웹·서버·차량 앱 전 구간을 혼자 구현해 Python 회귀 테스트 39개를 통과했습니다.</dd></div></dl><div class="pd-metrics"><div class="pd-metric"><strong>24 → 5</strong><span>순서 비교 외부 API 호출</span><small>동승자 4명 기준</small></div><div class="pd-metric"><strong>39</strong><span>Python 회귀 테스트 통과</span><small>경로 · 세션 · 동시성</small></div><div class="pd-metric"><strong>1인</strong><span>웹 · 서버 · 차량 앱</span><small>전 구간 단독 구현</small></div></div>
-        </section>
         <section class="pd-section" id="overview" aria-labelledby="overview-title">
           <h2 id="overview-title">프로젝트 개요</h2>
+          <div class="pd-metrics"><div class="pd-metric"><strong>24 → 5</strong><span>순서 비교용 외부 API 호출</span><small>순서별 길찾기 24회 → 지점별 행렬 요청 5회 (동승자 4명)</small></div><div class="pd-metric"><strong>4 / 5</strong><span>동시 참가 요청 중 수락 (정원 4명)</span><small>5건 동시 등록 → 4건 201 · 1건 409</small></div><div class="pd-metric"><strong>39</strong><span>Python 회귀 테스트 통과</span><small>경로 · 세션 · 저장소 · 서버 가드</small></div><div class="pd-metric"><strong>제출</strong><span>현대자동차그룹 차량용 앱 개발 공모전</span><small>Pleos ARM64 서명 APK · <span class="pd-todo">확인 필요: 심사 결과</span></small></div></div>
+          <p class="pd-note">호출 수는 코드 기준(출발지 + 동승자 4명 = 5지점, 최종 목적지 미지정, 모든 구간이 Kakao 다중 출발지 10 km 반경 안일 때)이며, 선택 순서의 상세 경로 1회는 별도입니다. 동시 등록은 Kakao 연동 브라우저 E2E(Playwright)에서 확인했습니다.</p>
+          <h3 class="pd-subtitle">배경 · 문제</h3>
+          <p>여러 사람을 한 차로 각자 다른 곳에 내려 줄 때, 운전자는 목적지를 묻고 순서를 정하고 내비게이션을 매번 다시 입력해야 합니다. 동승자가 4명이면 가능한 하차 순서는 24가지이고, 순서마다 길찾기를 조회하면 외부 API 호출과 비용이 순서 수만큼 늘어납니다. 동승자는 QR로 앱 설치 없이 목적지를 등록하고, 서버가 실시간 교통 기준 최단 시간 순서를 계산해 차량 내비게이션에 한 곳씩 넘기는 구조로 이를 풀었습니다.</p>
           <dl class="pd-info">
             <div><dt>기간</dt><dd>2026.10 – 2026.11</dd></div>
-            <div><dt>인원</dt><dd>1명</dd></div>
-            <div class="is-wide"><dt>내 역할</dt><dd>Python 세션·경로 API, 순열 경로 엔진, QR 모바일 웹, Kotlin/Compose Pleos 차량 앱 전 구간</dd></div>
+            <div><dt>인원</dt><dd>1명 (개인 참가)</dd></div>
+            <div class="is-wide"><dt>내 역할</dt><dd class="pd-role"><b>주도</b> 기획(PRD), 하차 순서 엔진, Python 세션·경로 API, QR 모바일 웹, Kotlin/Compose Pleos 차량 앱, 검증·APK 서명·Vercel 배포<br><b>참여</b> <span class="pd-todo">확인 필요: AI 코딩 도구 활용 범위 표기 여부</span></dd></div>
+            <div class="is-wide"><dt>팀원 역할</dt><dd>없음 (1인 개발, 저장소 커밋 전부 본인 계정)</dd></div>
           </dl>
           <h3 class="pd-subtitle">기술 스택</h3>
           <div class="stack-groups">
-            <div class="stack-row"><span class="stack-label">Routing / Vehicle</span><div class="tech-chips"><span>Kakao Mobility API</span><span>Permutation Engine</span><span>Pleos NaviHelper</span><span>AAOS CarPropertyManager</span></div></div>
-            <div class="stack-row"><span class="stack-label">Backend / Data</span><div class="tech-chips"><span>Python 3.12 HTTP API</span><span>SQLite</span><span>Supabase PostgreSQL</span><span>Advisory Lock</span></div></div>
-            <div class="stack-row"><span class="stack-label">Infra / Ops</span><div class="tech-chips"><span>Vercel (Static + Python Functions)</span><span>Android Keystore AES-GCM</span><span>Gradle Mock / Pleos Flavor</span><span>Kotlin / Compose</span></div></div>
+            <div class="stack-row"><span class="stack-label">Routing / Vehicle</span><div class="tech-chips"><span>Kakao Mobility Directions API</span><span>Kakao Maps · Local API</span><span>Pleos SDK (NaviHelper 3.0.5)</span><span>Android Automotive OS</span></div></div>
+            <div class="stack-row"><span class="stack-label">Backend / Data</span><div class="tech-chips"><span>Python 3.12</span><span>SQLite</span><span>Supabase PostgreSQL</span></div></div>
+            <div class="stack-row"><span class="stack-label">Client / Infra</span><div class="tech-chips"><span>Kotlin</span><span>Jetpack Compose</span><span>JavaScript (QR 웹)</span><span>Vercel</span><span>Playwright</span></div></div>
           </div>
         </section>
         <section class="pd-section" id="architecture" aria-labelledby="architecture-title">
           <h2 id="architecture-title">시스템 아키텍처</h2>
           <div class="pd-flow"><ol class="flow" aria-label="MOAGIL 데이터 흐름">
                 <li><span>INPUT</span>QR 모바일 웹 이름 · 하차 지점 등록</li>
-                <li class="is-guard"><span>ROUTING</span>토큰 해시 인증 · 정원 4명 트랜잭션<em>GUARDRAIL version 충돌 409</em></li>
-                <li class="is-bottleneck"><span>INFERENCE</span>Kakao 시간·거리 행렬 → 순열 비교<em>BOTTLENECK 외부 API 호출</em></li>
-                <li class="is-guard"><span>VERIFY</span>통행료 0원 검증 · route snapshot<em>GUARDRAIL 미확인 시 저장 거부</em></li>
-                <li><span>SERVE</span>Pleos NaviHelper 구간별 목적지 전달</li>
+                <li class="is-guard"><span>SESSION</span>토큰 해시 인증 · 정원 4명 트랜잭션<em>GUARDRAIL version 충돌 409</em></li>
+                <li class="is-bottleneck"><span>OPTIMIZE</span>Kakao 시간·거리 행렬 → 순열 비교<em>BOTTLENECK 외부 API 순차 호출</em></li>
+                <li class="is-guard"><span>VERIFY</span>선택 순서 상세 경로 · 통행료 0원 검증<em>GUARDRAIL 미확인 시 저장 거부</em></li>
+                <li><span>SERVE</span>Pleos NaviHelper에 다음 목적지 전달</li>
               </ol></div>
           <div class="pd-legend"><span class="is-guard">GUARDRAIL 안정성 장치</span><span class="is-bottleneck">BOTTLENECK 성능 병목 지점</span></div>
-          <ul class="pd-points"><li>동승자는 설치 없는 QR 웹에서 목적지를 등록하고, 서버는 SQLite/Supabase에 세션 상태(COLLECTING → PLANNED → ACTIVE → COMPLETED)를 관리합니다.</li><li>Kakao 다중 출발지 API로 실시간 시간·거리 행렬을 만든 뒤 모든 하차 순서를 로컬에서 합산 비교하고, 선택된 경로만 상세 형상을 조회합니다.</li><li>차량 앱이 최적 순서대로 다음 목적지를 Pleos NaviHelper에 전달하고, 하차를 확인할 때마다 현재 위치 기준으로 다음 구간을 다시 요청합니다.</li></ul>
+          <ul class="pd-points"><li>동승자는 설치 없는 QR 웹에서 목적지를 등록하고, 서버는 SQLite(로컬) 또는 Supabase PostgreSQL(Vercel)에 세션 상태를 저장합니다.</li><li>서버는 Kakao Mobility로 지점 간 시간·거리 행렬을 만든 뒤 하차 순서를 로컬에서 비교하고, 고른 순서만 상세 경로로 다시 조회합니다(03 참고).</li><li>차량 앱은 하차를 확인할 때마다 현재 위치 기준으로 다음 목적지 하나를 Pleos 내비게이션에 요청합니다.</li></ul>
+        </section>
+        <section class="pd-section" id="model" aria-labelledby="model-title">
+          <h2 id="model-title">핵심 로직</h2><p class="pd-sec-lead">학습 모델은 쓰지 않았습니다. 실시간 교통 기반 시간 행렬과 순열 전수 비교로 하차 순서를 정합니다.</p>
+          <h3 class="pd-subtitle">입력 데이터</h3>
+          <ul class="pd-points"><li><b>지점</b>: 출발지(Pleos 변형은 차량 위치, 시연은 고정 좌표) + 동승자 하차 좌표 1~4개 + 선택적 운전자 최종 목적지(집·회사). 좌표는 WGS84, 소수 6자리로 정규화합니다.</li><li><b>비용</b>: Kakao Mobility 다중 출발지 API가 돌려주는 구간별 예상 소요시간·거리. 다중 출발지 응답의 10 km 반경 밖에서 빠진 셀만 다중 경유지 길찾기로 채웁니다.</li><li><b>옵션</b>: 시간 우선(TIME) / 무료 도로 우선(통행료 회피). 무료 도로를 고르면 행렬과 상세 경로 요청 모두에 회피 옵션을 보냅니다.</li></ul>
+          <h3 class="pd-subtitle">순서 탐색 · 순위 규칙</h3>
+          <ul class="pd-points"><li><code>itertools.permutations</code>로 n! 개 순서를 만들고, 우선 하차 승객·고정 위치가 있으면 조건에 맞는 순서만 남깁니다(4명 24개 → 첫 순서 고정 시 6개).</li><li>비용은 출발지 → 하차 순서 → (최종 목적지)의 행렬 셀 합. 총 소요시간 오름차순, 동률이면 거리, 다시 승객 ID 사전순으로 정렬해 결과가 항상 같게 했습니다.</li><li>1위 순서만 다중 경유지 API로 도로 형상·구간 시간·통행료를 조회해 스냅샷에 저장하고, 5분이 지나면 오래된 결과로 표시합니다. 운전자가 순서를 직접 바꾸면 같은 제공자로 다시 평가합니다.</li></ul>
+          <h3 class="pd-subtitle">경로 제공자 비교</h3>
+          <div class="pd-table-wrap"><table class="pd-table">
+            <thead><tr><th>방식</th><th class="num">순서 비교용 호출 (4명)</th><th class="num">4명 전체 계산 시간</th><th>실시간 교통</th></tr></thead>
+            <tbody>
+              <tr><td>NAVER Directions 5 · 순서마다 경로 조회</td><td class="num">24</td><td class="num">실 계정 미측정</td><td>제공</td></tr>
+              <tr><td>OSRM 공개 서버 · 거리표 1회</td><td class="num">1</td><td class="num">3.10초</td><td>없음 (SLA 없음)</td></tr>
+              <tr class="is-ours"><td>Kakao Mobility 다중 출발지 행렬 (채택)</td><td class="num">5</td><td class="num">18.87초</td><td>제공</td></tr>
+            </tbody>
+            <caption>계산 시간은 각 방식의 실 API 1회 측정값(OSRM 2026-10-30, Kakao 2026-11-04 검증 기록)으로 24개 순서 비교와 선택 경로 조회를 포함하며, 보장 시간이 아닙니다. 두 측정의 좌표·최종 목적지 조건이 같은지는 <span class="pd-todo">확인 필요: 측정 좌표·최종 목적지 포함 여부</span>. NAVER 어댑터는 모의 응답으로만 검증했습니다.</caption>
+          </table></div>
+          <h3 class="pd-subtitle">검증 · 한계</h3>
+          <ul class="pd-points"><li>순열 엔진은 정답이 정해진 6×6 비용 행렬을 주입해 검증합니다: 무제약 24개 중 A→B→C→D(5분) 유일 최적, B 우선 시 6개 중 22분 동률 → ID 사전순으로 B→A→C→D 선택. 1~4명에서 후보 수가 n!인지도 확인합니다.</li><li>Kakao 실 API로 서울–오이도 경로와 4명 24개 순서 비교와 우선 하차 조건 반영을 브라우저 E2E로 확인했습니다.</li><li>추천 순서가 실제 이동 시간을 얼마나 줄이는지는 측정하지 않았습니다. 행렬은 조회 시점의 교통 상태이며 미래 교통 예측이 아니고, 요청마다 조회 시각이 조금씩 다릅니다.</li></ul>
         </section>
         <section class="pd-section" id="features" aria-labelledby="features-title">
-          <h2 id="features-title">주요 기능 개발</h2><p class="pd-sec-lead">제가 직접 설계·구현한 부분입니다.</p>
-          <div class="pd-features"><article class="pd-feature"><h3><span class="pd-num">01</span>하차 순서 최적화 엔진</h3><ul><li>Kakao Mobility 다중 출발지 API로 시간·거리 행렬 구성 후 itertools.permutations로 전 순서 로컬 비교</li><li>10 km 반경 밖 누락 셀만 전체 길찾기로 보완</li><li>우선 승객 지정 시 첫 순서를 고정해 비교 대상 24 → 6으로 축소</li></ul></article><article class="pd-feature"><h3><span class="pd-num">02</span>세션 · 경로 API (Python)</h3><ul><li>정원 4명 검사를 SQLite 트랜잭션 / PostgreSQL pg_advisory_xact_lock 안에서 수행</li><li>idempotency key + payload 해시로 재시도 요청 처리, 세션 version 비교로 오래된 요청은 409 + 스냅샷 재조회</li><li>초대·운전자 토큰은 token_urlsafe(32)로 만들고 SHA-256 해시만 저장</li></ul></article><article class="pd-feature"><h3><span class="pd-num">03</span>QR 모바일 웹</h3><ul><li>동승자가 앱 설치 없이 QR로 이름·하차 지점 등록</li><li>초대·참가 요청 IP당 분당 30회 제한 (429 + Retry-After)</li></ul></article><article class="pd-feature"><h3><span class="pd-num">04</span>Pleos 차량 앱 (Kotlin / Compose)</h3><ul><li>최적 순서에 따라 다음 목적지를 Pleos NaviHelper로 전달</li><li>차량 속도·기어를 1초마다 조회해 정차(0.3 m/s 미만 + P 기어) 시에만 운전자 조작 허용, 신호 미수신 시 잠금</li><li>운전자 토큰은 Android Keystore AES-GCM으로 암호화 보관, Gradle Mock / Pleos Flavor 분리</li></ul></article></div>
+          <h2 id="features-title">핵심 구현</h2><p class="pd-sec-lead">제가 직접 설계·구현한 부분입니다.</p>
+          <div class="pd-features"><article class="pd-feature"><h3><span class="pd-num">01</span>세션 · 경로 API (Python)</h3><ul><li>표준 라이브러리 HTTP 서버 하나로 로컬(SQLite)과 Vercel Python 함수(Supabase PostgreSQL)를 모두 지원</li><li>세션 상태 COLLECTING → PLANNED → ACTIVE → COMPLETED, 2시간 만료. 이동 중에는 동승자 수정·삭제를 막고 현재 순서 하차만 처리</li><li>초대·운전자 토큰은 <code>token_urlsafe(32)</code>로 만들고 SHA-256 해시만 저장, 초대 토큰은 URL에서 읽은 즉시 주소창에서 제거</li><li>초대 확인·참가 요청은 IP당 분당 30회 제한(429 + Retry-After)</li></ul></article><article class="pd-feature"><h3><span class="pd-num">02</span>QR 모바일 웹</h3><ul><li>동승자가 앱 설치·회원가입 없이 이름을 넣고 Kakao 장소 검색·지도 핀으로 하차 지점 등록</li><li>참가자 토큰은 해당 브라우저 sessionStorage에만 두고, API 응답에는 본인 정보만 포함</li><li>모집·계획 단계에서 목적지를 고치면 기존 추천 경로를 지우고 재계산 상태로 되돌림</li></ul></article><article class="pd-feature"><h3><span class="pd-num">03</span>Pleos 차량 앱 (Kotlin / Compose)</h3><ul><li>추천 순서대로 다음 목적지 하나씩 Pleos NaviHelper에 요청, 시간 우선은 SHORT_TIME·무료 도로는 FREE 옵션 전달</li><li>차량 속도·기어를 1초마다 읽어 0.3 m/s 미만 + P 기어일 때만 운전자 조작 허용, 신호를 못 받으면 잠금</li><li>운전자 토큰은 Android Keystore AES-GCM으로 암호화 보관, Mock(시연용 정차 스위치) / Pleos 빌드 변형 분리</li></ul></article><article class="pd-feature"><h3><span class="pd-num">04</span>검증 · 배포</h3><ul><li>Python unittest 회귀 테스트(경로 엔진·Kakao 응답 처리·저장소·서버 가드)와 Playwright UI 흐름·E2E 스크립트 작성</li><li>E2E에서 초대 토큰 보호, 중복·정원 제한, 동시 등록, 수동 순서, 단계별 하차·종료까지 확인</li><li>3,072비트 RSA 키로 서명한 Pleos release APK(v2 서명, debuggable=false)와 Vercel 웹 데모 배포</li></ul></article></div>
         </section>
         <section class="pd-section" id="decisions" aria-labelledby="decisions-title">
           <h2 id="decisions-title">기술적 의사결정</h2><p class="pd-sec-lead">제약 조건 안에서 어떤 대안을 비교했고 왜 그 선택을 했는지 정리했습니다.</p>
-          <article class="pd-decision"><p class="pd-kicker">DECISION 01</p><h3>순서마다 길찾기를 부르지 않고, 시간·거리 행렬을 한 번 만들어 로컬에서 비교</h3><dl class="pd-kv"><div class="pd-kv-row is-x"><dt>상황</dt><dd>Kakao Mobility API 사용 한도와 초과 요금. 동승자 최대 4명 → 하차 순서 4! = 24가지</dd></div><div class="pd-kv-row is-x"><dt>선택지</dt><dd>A. 24개 순서마다 전체 길찾기 요청<br>B. 목적지당 다중 출발지 요청 1회로 행렬 구성 후 로컬 합산</dd></div><div class="pd-kv-row is-choice"><dt>결정</dt><dd><b>B.</b> 출발지 포함 5개 지점 기준 행렬 요청 5회로 전 순서 평가. Kakao 실패 시 다른 제공자로 넘기지 않고 오류 반환(OSRM·Naver 분기 제거)</dd></div><div class="pd-kv-row is-x"><dt>효과</dt><dd>외부 호출 수가 순서 수가 아닌 지점 수에 비례 → 24회 → 5회</dd></div></dl></article><article class="pd-decision"><p class="pd-kicker">DECISION 02</p><h3>여러 동승자의 동시 등록·동시 수정 정합성 확보</h3><dl class="pd-kv"><div class="pd-kv-row is-x"><dt>상황</dt><dd>여러 명이 동시에 QR 등록하면 정원(4명) 초과·중복 등록, 운전자·동승자 동시 변경 시 경로 스냅샷 불일치 가능</dd></div><div class="pd-kv-row is-choice"><dt>결정</dt><dd>트랜잭션/advisory lock 안에서 정원 검사, idempotency key로 재시도 처리, 세션 version 비교 후 stale 요청은 409</dd></div><div class="pd-kv-row is-x"><dt>효과</dt><dd>동시 요청에서도 정원·경로 상태가 일관되게 유지</dd></div></dl></article>
+          <article class="pd-decision"><p class="pd-kicker">DECISION 01</p><h3>순서마다 길찾기를 부르지 않고, Kakao 시간·거리 행렬을 한 번 만들어 로컬에서 비교</h3><dl class="pd-kv"><div class="pd-kv-row is-x"><dt>상황</dt><dd>동승자 최대 4명 → 하차 순서 4! = 24가지. 추천은 실시간 교통을 반영해야 하고, Kakao Mobility에는 사용 한도와 초과 요금이 있음</dd></div><div class="pd-kv-row is-x"><dt>선택지</dt><dd>A. 순서마다 전체 길찾기 요청(NAVER Directions 5 어댑터)<br>B. OSRM 공개 서버 거리표 1회<br>C. Kakao 다중 출발지 API로 도착 지점마다 1회씩 행렬 구성 후 로컬 합산</dd></div><div class="pd-kv-row is-choice"><dt>결정</dt><dd><b>C.</b> 호출 수가 순서 수가 아니라 지점 수에 비례하면서 실시간 교통을 반영(03 표). Kakao 실패 시 다른 제공자로 넘기지 않고 오류를 반환하도록 OSRM·NAVER 분기를 제거</dd></div><div class="pd-kv-row is-x"><dt>트레이드오프</dt><dd>OSRM 거리표보다 계산 시간이 길어짐(03 표). 단일 제공자라 Kakao 장애·한도 초과 시 추천 자체가 불가능하고, 10 km 반경 밖 구간은 추가 호출이 생김</dd></div></dl></article><article class="pd-decision"><p class="pd-kicker">DECISION 02</p><h3>동시 등록·수정 정합성을 DB 트랜잭션과 세션 version으로 확보</h3><dl class="pd-kv"><div class="pd-kv-row is-x"><dt>상황</dt><dd>여러 명이 동시에 QR 등록하면 정원(4명) 초과·중복 등록, 운전자·동승자가 동시에 바꾸면 경로 스냅샷 불일치 가능. 서버는 Vercel Python 함수(무상태) + Supabase</dd></div><div class="pd-kv-row is-x"><dt>선택지</dt><dd>A. 애플리케이션 메모리 락<br>B. DB 트랜잭션 안에서 정원 검사 + 낙관적 version 비교</dd></div><div class="pd-kv-row is-choice"><dt>결정</dt><dd><b>B.</b> SQLite 쓰기 트랜잭션 / PostgreSQL <code>pg_advisory_xact_lock</code> 안에서 정원 검사, idempotency key + payload 해시로 재시도 처리, version이 다르면 409 후 최신 스냅샷 재조회</dd></div><div class="pd-kv-row is-x"><dt>트레이드오프</dt><dd>advisory lock 키가 상수 하나라 서로 다른 세션의 쓰기도 한 줄로 직렬화됨. 클라이언트는 409를 받으면 화면을 다시 불러와야 함</dd></div></dl></article>
         </section>
         <section class="pd-section" id="troubleshooting" aria-labelledby="troubleshooting-title">
           <h2 id="troubleshooting-title">트러블슈팅</h2><p class="pd-sec-lead">문제 → 원인 → 해결 → 결과 순서로 정리했습니다.</p>
           <article class="pd-issue">
-          <h3><span class="pd-num">01</span>하차 순서를 비교할 때마다 외부 API 호출이 폭증하던 문제</h3>
-          <p class="pd-issue-lead">순서별로 전체 경로를 조회하면 순서 수만큼 외부 호출이 발생했습니다.</p>
+          <h3><span class="pd-num">01</span>무료 도로 경로 요청이 HTTP 500으로 실패하던 문제</h3>
+          <p class="pd-issue-lead">통행료 회피를 고르면 선택 순서의 상세 경로 조회가 서버 오류로 실패했습니다.</p>
           <div class="pd-steps">
-            <div class="pd-step is-cause"><h4>원인</h4><ul><li>순서 수(24)에 비례한 외부 호출</li><li>다중 출발지 API의 10 km 반경 제한으로 일부 구간 누락</li></ul></div>
-            <div class="pd-step is-fix"><h4>해결</h4><ul><li>목적지 단위 행렬 조회로 호출 수를 지점 수에 비례하도록 변경</li><li>누락 셀만 선택적으로 보완 호출</li><li>요청당 12초 타임아웃</li></ul></div>
-            <div class="pd-step is-result"><h4>결과</h4><ul><li>순서 비교 외부 호출: 24회 개별 조회 → 행렬 요청 5회 (4명 기준)</li></ul></div>
+            <div class="pd-step is-cause"><h4>원인</h4><ul><li>Kakao 공식 명세상 <code>avoid</code>는 다중 출발지·다중 경유지 API 모두 문자열 배열인데, 다중 경유지 요청만 단일 문자열로 전송</li></ul></div>
+            <div class="pd-step is-fix"><h4>해결</h4><ul><li>두 요청 모두 <code>["toll"]</code> 배열로 통일하고 요청 본문을 검사하는 회귀 테스트 추가</li><li>Kakao가 통행료 0원을 돌려주지 않으면 무료 경로로 저장하지 않도록 거부</li></ul></div>
+            <div class="pd-step is-result"><h4>결과</h4><ul><li>같은 샘플 경로: HTTP 500 → 성공(통행료 0원)</li><li>통행료가 붙은 응답은 오류로 돌려보내 “무료”로 잘못 안내하지 않음</li></ul></div>
           </div>
         </article><article class="pd-issue">
-          <h3><span class="pd-num">02</span>무료 도로 경로 요청이 HTTP 500으로 실패하고, 주행 중 조작 위험이 있던 문제</h3>
-          <p class="pd-issue-lead">통행료 없는 경로를 요청하면 서버 오류가 났고, 운전자가 주행 중 화면을 조작할 수 있는 구조였습니다.</p>
+          <h3><span class="pd-num">02</span>Pleos 내비 경로 완료 콜백이 오지 않아 목적지 전달을 확인하지 못하던 문제</h3>
+          <p class="pd-issue-lead">차량 앱은 내비게이션이 목적지를 받았는지 확인한 뒤에만 하차 버튼을 풀도록 설계했는데, 확인 신호가 오지 않았습니다.</p>
           <div class="pd-steps">
-            <div class="pd-step is-cause"><h4>원인</h4><ul><li>다중 경유지 API의 avoid 필드를 배열이 아닌 문자열로 전송</li><li>주행 상태와 무관하게 운전자 화면 조작 가능</li></ul></div>
-            <div class="pd-step is-fix"><h4>해결</h4><ul><li>avoid 필드를 배열 형식으로 수정, Kakao가 통행료 0원을 확인하지 않으면 무료 경로로 저장하지 않음</li><li>차량 속도·기어 1초 주기 조회, 정차 + P 기어일 때만 조작 허용, 이동 중 동승자 수정·삭제 차단</li></ul></div>
-            <div class="pd-step is-result"><h4>결과</h4><ul><li>무료 도로 경로 요청 HTTP 500 → 성공 (통행료 0원)</li><li>Python 회귀 테스트 39개 통과</li></ul></div>
+            <div class="pd-step is-cause"><h4>원인</h4><ul><li>Pleos 에뮬레이터에서 <code>onRouteStarted</code> 뒤 완료 이벤트 <code>onRoutingCompleted</code>가 수신되지 않음</li><li>기본 에뮬레이터 DNS가 외부 도메인을 해석하지 못해 내비 서비스가 오프라인 상태</li></ul></div>
+            <div class="pd-step is-try"><h4>시도</h4><ul><li>완료 콜백을 5초 기다리고 없으면 재시도 안내 → 경로 탐색 오류와 함께 매번 타임아웃</li></ul></div>
+            <div class="pd-step is-fix"><h4>해결</h4><ul><li>AVD에 호스트 네트워크 DNS를 전달해 도메인 해석 복구</li><li>완료 이벤트 대신, 요청한 목적지와 이름·거리·시간이 일치하는 <code>onDrivingInfo</code>를 전달 확인 근거로 사용</li></ul></div>
+            <div class="pd-step is-result"><h4>결과</h4><ul><li>목적지 전달 확인: 5초 타임아웃(실패) → QR로 등록한 오이도역(43,000 m / 2,520초) 약 1초 내 확인</li><li><code>onRoutingCompleted</code>는 여전히 미수신이라, 앱에서 이를 “완료”로 표기하지 않음</li></ul></div>
           </div>
         </article>
         </section>
         <section class="pd-section" id="retrospective" aria-labelledby="retrospective-title">
-          <h2 id="retrospective-title">회고 · 개선 방향</h2>
-          <div class="pd-retro">
-            <div><h3>현재 한계</h3><p>행렬 요청을 목적지별로 순차 실행해 4명 기준 계산에 18.87초가 걸립니다(실 API 1회 측정). 요청 제한이 단일 프로세스 메모리 카운터라 다중 서버 환경을 지원하지 않습니다.</p></div>
-            <div><h3>다음 단계</h3><p>목적지별 행렬 요청 병렬화, 좌표·시간대 키 기반 행렬 TTL 캐시(Redis)로 재계산 호출 제거, 분산 Rate Limit 전환, 5명 이상 확장 시 순열 전수 비교 대신 DP·휴리스틱 탐색</p></div>
+          <h2 id="retrospective-title">회고</h2>
+          <div class="pd-retro is-3">
+            <div><h3>한계</h3><ul><li>행렬 요청을 도착 지점별로 순차 실행해 4명 계산이 OSRM 대비 느림(03 표). 요청 제한도 단일 프로세스 메모리 카운터라 다중 인스턴스에서는 무력함</li><li>추천 순서의 실제 시간 절감, 교통 예측 정확도를 평가하지 않았고 비교 기준(등록 순서·운전자 수동 순서) 데이터도 없음</li><li>Pleos는 x86_64 에뮬레이터 설치·실행까지만 확인. 제출 ARM64 APK의 실차 설치, 차량 속도·기어 신호, 실제 주행은 미검증</li></ul></div>
+            <div><h3>다음 단계</h3><ul><li>행렬 요청 병렬화, 출발지가 도착점이 되는 불필요한 행렬 요청 제외, 좌표·시간대 키 TTL 캐시(Redis)로 재계산 호출 감소</li><li>추천·등록 순서·수동 순서의 총 소요시간을 함께 기록해 추천 효과를 정량 평가</li><li>5명 이상 확장 시 순열 전수 비교 대신 DP·휴리스틱 탐색, 분산 Rate Limit 전환</li></ul></div>
+            <div><h3>배운 점</h3><ul><li>외부 API 비용은 알고리즘 구조로 줄일 수 있다는 점: 호출 단위를 “후보”에서 “지점”으로 바꾸는 것이 가장 큰 개선이었음</li><li>플랫폼 문서의 이벤트가 실제로 오지 않을 수 있어, 관찰 가능한 다른 신호로 결과를 확인해야 함</li><li>검증한 것과 하지 않은 것(에뮬레이터 vs 실차, 모의 vs 실 API)을 문서에 구분해 두는 습관</li></ul></div>
           </div>
         </section>
       </div>
