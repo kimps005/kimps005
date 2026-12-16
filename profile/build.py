@@ -115,6 +115,9 @@ def avatar_grid(raw, n=30):
                 d = math.hypot(x - n / 2, y - n * .42) / (n * .45)
                 im.putpixel((x, y), int(max(0, 1 - d) ** .7 * 255))
     im = ImageOps.autocontrast(ImageOps.fit(im, (n, n)))
+    border = [im.getpixel((x, y)) for x in range(n) for y in (0, n - 1)] + [im.getpixel((x, y)) for y in range(n) for x in (0, n - 1)]
+    if sum(border) / len(border) > 128:  # light background: invert so the subject lights up
+        im = ImageOps.invert(im)
     return [[im.getpixel((x, y)) / 255 for x in range(n)] for y in range(n)]
 
 
