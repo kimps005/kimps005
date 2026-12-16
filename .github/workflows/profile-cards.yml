@@ -1,12 +1,10 @@
 name: Profile cards
 
 on:
-  schedule:
-    - cron: "17 15 * * *"   # 00:17 KST daily
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["profile/build.py", ".github/workflows/profile-cards.yml"]
+    paths: ["profile/build.py", "profile/fonts/**", ".github/workflows/profile-cards.yml"]
 
 permissions:
   contents: write
@@ -23,10 +21,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install pillow
+      - run: pip install fonttools brotli
       - run: python profile/build.py
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Commit updated cards
         run: |
           git config user.name "github-actions[bot]"
