@@ -4,8 +4,6 @@
 
 <img src="profile/assets/stats.svg" width="100%" alt="GitHub stats and languages" />
 
-<img src="profile/assets/streak.svg" width="100%" alt="contribution streak" />
-
 <img src="profile/assets/projects.svg" width="100%" alt="projects" />
 
 <a href="https://kimps005.github.io/kimps005/projects/catchsmishing/"><img src="profile/assets/project-catchsmishing.svg" width="49%" alt="CatchSmishing" /></a>

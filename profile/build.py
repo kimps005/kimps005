@@ -382,8 +382,7 @@ def projects_title():
 def main():
     data = mock() if "--mock" in sys.argv else fetch()
     os.makedirs(OUT, exist_ok=True)
-    files = {"header.svg": header(data), "about.svg": about(), "stats.svg": stats(data),
-             "streak.svg": streak(data), "projects.svg": projects_title()}
+    files = {"header.svg": header(data), "about.svg": about(), "stats.svg": stats(data), "projects.svg": projects_title()}
     for i, p in enumerate(PROJECTS):
         files[f"project-{p[0]}.svg"] = card(i, p)
     for n, s in files.items():
