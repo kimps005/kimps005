@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&family=Titillium+Web:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=shots-20261217" />
+  <link rel="stylesheet" href="./styles.css?v=cards-20261217" />
   <script defer src="./script.js"></script>
 </head>
 <body>
@@ -164,13 +164,13 @@
 
       <article class="project-card project-card-featured reveal" id="project-catchsmishing">
         <div class="project-info">
-          <p class="project-tagline">문자 · 이미지 · QR을 한 번에 분석하는 멀티모달 스미싱 탐지 AI 서비스</p>
           <h3><a href="./projects/catchsmishing/">Catch<span>Smishing</span></a></h3>
-          <p class="project-lead">의심스러운 문자 메시지, 문자 캡처 이미지, QR 코드를 올리면 스미싱(문자 사기) 여부를 분석해 위험 점수와 판단 근거를 알려주는 AI 보안 서비스입니다. 문자 내용과 포함된 링크를 함께 살펴 사기 유형을 분류하고, 누구나 이해하기 쉬운 결과로 보여줍니다.</p>
+          <p class="project-tagline">문자·이미지·QR을 한 번에 분석하는 멀티모달 스미싱 탐지 AI 서비스</p>
+          <p class="project-lead">의심 문자나 캡처 이미지, QR 코드를 올리면 스미싱 위험도를 <span class="nw">0–10점</span>으로 매기고 판단 근거까지 알려 주는 AI 보안 서비스입니다. GPU 없는 CPU 서버에서도 빠르게 응답하도록 분류 모델을 경량화해 배포했습니다.</p>
           <dl class="project-meta">
             <div><dt>기간</dt><dd>2026.05 – 2026.09</dd></div>
             <div><dt>인원</dt><dd>3명 (팀 프로젝트)</dd></div>
-            <div><dt>역할</dt><dd>KLUE BERT 7종 문자 분류 모델 학습·INT8 양자화·Hugging Face 배포, 캡처 이미지 OCR 전처리, Flutter 클라이언트</dd></div>
+            <div><dt>역할</dt><dd>KLUE BERT 기반 7종 문자 분류 모델 설계·학습, INT8 양자화로 모델 크기 58%·추론 지연 47% 감소(정확도 <span class="nw">−0.11%p</span>), Hugging Face 배포, 캡처 이미지 OCR 전처리, Flutter 클라이언트</dd></div>
           </dl>
           <div class="tech-chips"><span>PyTorch</span><span>KLUE BERT</span><span>PaddleOCR</span><span>FastAPI</span><span>Gemini API</span><span>Hugging Face Hub</span><span>MySQL</span></div>
           <div class="project-actions">
@@ -193,13 +193,13 @@
 
       <article class="project-card reveal" id="project-pictory">
         <div class="project-info">
-          <p class="project-tagline">아이 그림이 주인공이 되는 AI 동화 생성 서비스</p>
           <h3><a href="./projects/pictory/">Pic<span>tory</span></a></h3>
-          <p class="project-lead">아이의 나이와 고민 상황, 아이가 직접 그린 그림을 입력하면 그 아이가 주인공이 되는 맞춤형 동화를 만들어 주는 생성형 AI 서비스입니다. 이야기와 삽화, 낭독 음성까지 자동으로 만들어지고, 아이가 중간중간 선택을 하며 이야기를 함께 완성해 갑니다.</p>
+          <p class="project-tagline">아이 그림이 주인공이 되는 AI 동화 생성 서비스</p>
+          <p class="project-lead">아이의 나이와 고민, 직접 그린 그림을 입력하면 그 그림 속 캐릭터가 주인공인 동화를 만들어 주는 생성형 AI 서비스입니다. 이야기·삽화·낭독을 세 가지 생성 모델이 나눠 만들고, 아이는 중간중간 선택지를 골라 이야기를 함께 완성합니다.</p>
           <dl class="project-meta">
             <div><dt>기간</dt><dd>2026.11 (해커톤)</dd></div>
             <div><dt>인원</dt><dd>3명</dd></div>
-            <div><dt>역할</dt><dd>Azure Neural TTS 낭독 · 동화 읽기 화면 · 삽화 주인공 반영 검증 · FLUX.2 4bit 로컬 서빙 검증</dd></div>
+            <div><dt>역할</dt><dd>삽화 주인공 반영 검증(Gemini Vision 판별·재생성), Azure Neural TTS 낭독, FLUX.2 Klein 4B NF4 로컬 서빙 검증(<span class="nw">8 GB</span> GPU에서 약 <span class="nw">6 GB</span> VRAM), 동화 읽기 화면</dd></div>
           </dl>
           <p class="project-award"><span aria-hidden="true">✦</span> 해커톤 대상 (전체 1위) · 2026.11</p>
           <div class="tech-chips"><span>Next.js</span><span>TypeScript</span><span>Gemini</span><span>FLUX.2 Klein 4B</span><span>Azure TTS</span><span>Supabase</span><span>Diffusers · NF4</span></div>
@@ -216,13 +216,13 @@
 
       <article class="project-card reveal" id="project-eggg">
         <div class="project-info">
-          <p class="project-tagline">AI가 함께 그리는 실시간 멀티플레이 드로잉 퀴즈</p>
           <h3><a href="./projects/eggg/">EG<span>GG</span></a></h3>
-          <p class="project-lead">친구들과 같은 방에 모여 그림을 그리고 정답을 맞히는 실시간 멀티플레이 드로잉 퀴즈 게임입니다. 직접 그림을 그리는 기본 모드와 함께, 입력한 프롬프트로 AI가 즉석에서 그림을 그려 주는 AI 생성 모드를 제공합니다.</p>
+          <p class="project-tagline">AI가 함께 그리는 실시간 멀티플레이 드로잉 퀴즈 게임</p>
+          <p class="project-lead">친구들과 한 방에 모여 그림을 그리고 정답을 맞히는 실시간 드로잉 퀴즈 게임입니다. 그림 실력이 없어도 참여할 수 있도록, 출제자가 묘사한 문장을 AI가 즉석에서 그림으로 그려 주는 AI 생성 모드를 더했습니다.</p>
           <dl class="project-meta">
             <div><dt>기간</dt><dd>2026.06 – 2026.07</dd></div>
             <div><dt>인원</dt><dd>3명</dd></div>
-            <div><dt>역할</dt><dd>SD-Turbo 이미지 생성 서버(FastAPI)·AI 생성 모드 Next.js 포팅, 대기실 방 설정·방장 위임 API</dd></div>
+            <div><dt>역할</dt><dd><span class="nw">SD-Turbo 1-step</span> 실시간 이미지 생성 서버(FastAPI·WebSocket) 설계·구현, AI 생성 모드 Next.js 포팅, 대기실 방 설정·방장 위임 API</dd></div>
           </dl>
           <div class="tech-chips"><span>SD-Turbo</span><span>Diffusers</span><span>PyTorch</span><span>FastAPI</span><span>Next.js</span><span>PostgreSQL (Neon)</span></div>
           <div class="project-actions">
@@ -241,13 +241,13 @@
 
       <article class="project-card reveal" id="project-lets-him-cook">
         <div class="project-info">
-          <p class="project-tagline">Unity 시뮬레이션 데이터로 학습한 서빙·수거 VLA 에이전트</p>
           <h3><a href="./projects/lets-him-cook/">LET'S HIM <span>COOK!</span></a></h3>
-          <p class="project-lead">Unity로 만든 시뮬레이션 환경에서 에이전트가 화면과 상태를 보고 음식 서빙·수거 행동을 스스로 수행하도록 학습시키는 VLA(Vision-Language-Action) 프로젝트입니다. 시뮬레이션에서 사람 시연 데이터를 직접 모아 행동 모델을 파인튜닝했고, 실패 원인을 계측으로 좁혀 재학습까지 이어갔습니다.</p>
+          <p class="project-tagline">Unity 시뮬레이션 데이터로 학습한 서빙·수거 VLA 에이전트</p>
+          <p class="project-lead">Unity 레스토랑 시뮬레이션에서 AI 직원이 카메라 화면만 보고 주문한 손님에게 음식을 서빙하도록 학습시킨 VLA(<span class="nw">Vision-Language-Action</span>) 프로젝트입니다. 사람 시연 데이터를 직접 모아 모델을 파인튜닝하고, 실패 원인을 계측으로 찾아 재학습했습니다.</p>
           <dl class="project-meta">
             <div><dt>기간</dt><dd>2026.06 – 2026.08 (K-Digital Training)</dd></div>
             <div><dt>인원</dt><dd>4명 (TEAM MECHU)</dd></div>
-            <div><dt>역할</dt><dd>텔레옵 데이터 파이프라인, v1 실패 진단 계측, X-VLA v2 손실 설계·재학습·평가</dd></div>
+            <div><dt>역할</dt><dd>텔레옵 시연 데이터 파이프라인(459편·5만 프레임, 무결성·리플레이 검증), v1 실패 진단 계측, <span class="nw">X-VLA v2</span> 손실 재설계·재학습·평가(발화 거리 중앙값 <span class="nw">8.88 m → 4.11 m</span>)</dd></div>
           </dl>
           <div class="tech-chips"><span>X-VLA (LeRobot)</span><span>PyTorch</span><span>Unity 6</span><span>Modal</span><span>Hugging Face Hub</span></div>
           <div class="project-actions">
@@ -264,13 +264,13 @@
 
       <article class="project-card reveal" id="project-moagil">
         <div class="project-info">
-          <p class="project-tagline">동승자 하차 순서를 최적화해 차량 내비게이션으로 안내하는 차량용 앱</p>
           <h3><a href="./projects/moagil/">MOA<span>GIL</span></a></h3>
-          <p class="project-lead">여러 사람이 한 차에 타고 각자 다른 곳에서 내릴 때, 가장 효율적인 하차 순서를 계산해 차량 내비게이션으로 안내해 주는 동승 경로 최적화 서비스입니다. 동승자는 QR 코드로 앱 설치 없이 목적지를 등록하고, 운전자는 차량 화면에 안내되는 순서대로 이동하면 됩니다.</p>
+          <p class="project-tagline">동승자 하차 순서를 최적화해 차량 내비게이션으로 안내하는 차량용 앱</p>
+          <p class="project-lead">여러 사람이 한 차에 타고 각자 다른 곳에서 내릴 때, 실시간 교통 기준으로 가장 빠른 하차 순서를 계산해 차량 내비게이션으로 안내하는 서비스입니다. 동승자는 QR 코드로 앱 설치 없이 목적지를 등록합니다.</p>
           <dl class="project-meta">
             <div><dt>기간</dt><dd>2026.10 – 2026.11</dd></div>
             <div><dt>인원</dt><dd>1명</dd></div>
-            <div><dt>역할</dt><dd>1인 개발 · 하차 순서 엔진, Python 세션 API, QR 웹, Pleos 차량 앱(Kotlin/Compose)</dd></div>
+            <div><dt>역할</dt><dd>1인 개발 · 하차 순서 최적화 엔진(경로 API 호출 <span class="nw">24회 → 5회</span>), Python 세션·경로 API, QR 모바일 웹, Pleos 차량 앱(Kotlin/Compose)</dd></div>
           </dl>
           <div class="tech-chips"><span>Python</span><span>Kakao Mobility API</span><span>Kotlin / Compose</span><span>Pleos SDK</span><span>Supabase PostgreSQL</span><span>Vercel</span></div>
           <div class="project-actions">
@@ -287,13 +287,13 @@
 
       <article class="project-card reveal" id="project-finguard-ai">
         <div class="project-info">
-          <p class="project-tagline">공시 근거를 인용해 주식 계좌를 진단하는 금융 AI 에이전트</p>
           <h3><a href="./projects/finguard-ai/">FinGuard <span>AI</span></a></h3>
-          <p class="project-lead">보유한 주식 계좌를 바탕으로 종목별 공시와 시장 데이터를 분석해 계좌의 위험 요소를 진단하고 리포트로 정리해 주는 금융 AI 에이전트입니다. 질문에 공시 근거를 인용해 답하고, 매수 시뮬레이션 같은 수치 계산 결과도 함께 제공합니다.</p>
+          <p class="project-tagline">공시 근거를 인용해 주식 계좌를 진단하는 금융 AI 에이전트</p>
+          <p class="project-lead">보유 종목의 공시와 시장 데이터를 분석해 계좌의 위험 요소를 진단하고, 모든 답변에 공시 근거를 붙여 주는 금융 AI 에이전트입니다. 수치 계산은 LLM 대신 별도 계산 엔진이 맡아, 지어낸 숫자가 리포트에 섞이지 않도록 설계했습니다.</p>
           <dl class="project-meta">
             <div><dt>기간</dt><dd>2026.11</dd></div>
             <div><dt>인원</dt><dd>1명</dd></div>
-            <div><dt>역할</dt><dd>개인 프로젝트 · 기획(PRD)·RAG 검색·GPU 서빙·LangGraph 에이전트·평가 전 구간 설계와 구현</dd></div>
+            <div><dt>역할</dt><dd>1인 개발 · PRD 기획부터 LangGraph 에이전트, 하이브리드 RAG(<span class="nw">BGE-M3</span>·리랭커, Context Precision 0.975), GPU 서빙, 근거 검증, 평가까지 전 구간 설계·구현</dd></div>
           </dl>
           <div class="tech-chips"><span>LangGraph</span><span>BGE-M3 · Reranker</span><span>Qwen · Gemini</span><span>FastAPI</span><span>PostgreSQL pgvector</span><span>Redis</span><span>Next.js 14</span><span>Docker (CUDA)</span></div>
           <div class="project-actions">
