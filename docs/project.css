@@ -191,3 +191,6 @@
 .pd-hero .pd-tagline{margin:0 0 30px;font-size:19px;line-height:1.6}
 .pd-intro{margin:0;font-size:17px;line-height:1.85;color:var(--pd-text);word-break:keep-all}
 @media(max-width:760px){.pd-hero .pd-tagline{font-size:17px;margin-bottom:24px}.pd-intro{font-size:16px}}
+
+/* 코드 이름도 본문과 같은 글꼴로 (미지정 시 윈도우에서 굴림체로 표시됨) */
+.pd-page code{font:inherit;color:inherit}
