@@ -205,3 +205,15 @@
 .pd-shots figcaption{margin-top:10px;font-size:14px;line-height:1.7;color:var(--pd-sub);word-break:keep-all}
 .pd-shots figcaption b{color:var(--pd-text)}
 @media(max-width:760px){.pd-shots,.pd-shots.is-3{grid-template-columns:1fr}.pd-shots.is-square{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}}
+
+/* 핵심 요약: 문제 → 해결 → 결과 */
+.pd-brief{margin:0;padding:6px 26px;background:#F4F7FB;border-radius:12px}
+.pd-brief>div{display:grid;grid-template-columns:64px 1fr;gap:18px;padding:18px 0;border-bottom:1px solid #E1E8F1}
+.pd-brief>div:last-child{border-bottom:0}
+.pd-brief dt{font-size:15px;font-weight:700;line-height:1.85;color:var(--primary)}
+.pd-brief dd{margin:0;font-size:16px;line-height:1.85;color:var(--pd-text);word-break:keep-all;text-wrap:pretty}
+@media(max-width:760px){.pd-brief{padding:4px 18px}.pd-brief>div{grid-template-columns:1fr;gap:2px;padding:14px 0}.pd-brief dd{font-size:15px}}
+.pd-subtitle+.pd-brief{margin-top:18px}
+.pd-layout>*{min-width:0}
+.pd-page .tech-chips span{overflow-wrap:anywhere;white-space:normal}
+.pd-section>p{word-break:keep-all;line-height:1.85;text-wrap:pretty}

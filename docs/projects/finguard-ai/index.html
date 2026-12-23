@@ -13,8 +13,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&family=Titillium+Web:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../../styles.css?v=minimal-20261125" />
-  <link rel="stylesheet" href="../../project.css?v=shots-20261223" />
+  <link rel="stylesheet" href="../../styles.css?v=strength-20261223" />
+  <link rel="stylesheet" href="../../project.css?v=brief-20261223" />
   <script defer src="../../project.js?v=minimal-20261125"></script>
 </head>
 <body class="pd-page">
@@ -53,12 +53,18 @@
         <section class="pd-section" id="overview" aria-labelledby="overview-title">
           <h2 id="overview-title">프로젝트 개요</h2>
           <p class="pd-intro">보유한 주식 계좌를 바탕으로 종목별 공시와 시장 데이터를 분석해 계좌의 위험 요소를 진단하고 리포트로 정리해 주는 금융 AI 에이전트입니다. 질문에 공시 근거를 인용해 답하고, 매수 시뮬레이션 같은 수치 계산 결과도 함께 제공합니다.</p>
+          <h3 class="pd-subtitle">핵심 요약</h3>
+          <dl class="pd-brief">
+            <div><dt>문제</dt><dd>LLM에 계좌 진단을 맡기면 평단가 같은 숫자를 지어내거나, 없는 공시번호를 인용하기도 합니다.</dd></div>
+            <div><dt>해결</dt><dd>숫자는 별도 계산 엔진이 맡고 LLM은 해석만 하도록 나눴습니다. 답변의 모든 주장에 근거 번호를 붙이고, 근거가 없는 주장은 코드로 걸러 냅니다.</dd></div>
+            <div><dt>결과</dt><dd><b>수치 오류 0건(80개 항목), 검색 정밀도(Context Precision) 0.975</b>를 확인했습니다. 답변 충실도(Faithfulness)는 0.76으로 목표 0.90에 못 미쳐, 원인을 분석해 개선하는 것이 다음 과제입니다.</dd></div>
+          </dl>
           <h3 class="pd-subtitle">배경 · 문제</h3>
           <p>보유 종목의 CB·BW 발행, 보호예수 해제, 수급, 환율·금리는 DART·금융위원회·증권사·한국은행 ECOS에 흩어져 있어 개인이 계좌 기준으로 매일 대조하기 어렵습니다. 범용 LLM에 물으면 평단가·희석률 같은 숫자를 그럴듯하게 지어내고, 존재하지 않는 공시번호를 인용하기도 합니다. 금융 진단에서는 숫자 하나만 틀려도 리포트 전체를 믿을 수 없어, 수치 계산과 해석을 분리하고 모든 인용을 검증 가능하게 만드는 것을 목표로 삼았습니다.</p>
           <dl class="pd-info">
             <div><dt>기간</dt><dd>2026.11 – 2026.12 (커밋 기준 11.21 – 12.14)</dd></div>
             <div><dt>인원</dt><dd>1명 (개인 프로젝트)</dd></div>
-            <div class="is-wide"><dt>내 역할</dt><dd class="pd-role"><b>주도</b> PRD 작성, LangGraph 진단 그래프·DART ETL·하이브리드 검색·GPU 서빙·Decimal 엔진·근거 검사·FastAPI SSE·Next.js 대시보드 설계와 구현, RAGAS·지연시간·할루시네이션 평가 설계와 실행<br><b>참여</b> 해당 없음 — 구현은 PRD 8절 규칙에 따라 AI 코딩 에이전트(Codex·Claude Code)와 교대로 진행</dd></div>
+            <div class="is-wide"><dt>내 역할</dt><dd class="pd-role"><b>주도</b><ul><li><strong>진단 에이전트</strong> LangGraph로 질문 분류, 데이터 수집, 종목별 분석, 종합 답변을 잇는 흐름 설계·구현</li><li><strong>공시 수집 · 검색</strong> DART 공시를 표 구조까지 살려 적재하고, 벡터·형태소 검색과 리랭커로 근거를 찾는 RAG 구현</li><li><strong>계산 엔진 · 근거 검사</strong> 모든 수치를 Decimal로 계산하고, 근거 없는 주장을 답변에서 제거</li><li><strong>서비스</strong> 임베딩·리랭커 GPU 서빙, FastAPI 실시간 응답(SSE), Next.js 대시보드</li><li><strong>평가</strong> RAGAS, 응답 시간, 할루시네이션 평가를 설계하고 실행</li></ul><b>개발 방식</b><ul><li>설계와 검증 기준을 직접 정하고, 구현은 AI 코딩 에이전트(Codex·Claude Code)와 번갈아 진행</li></ul></dd></div>
           </dl>
           <h3 class="pd-subtitle">기술 스택</h3>
           <div class="stack-groups">
@@ -88,7 +94,7 @@
             <thead><tr><th>평가 데이터셋</th><th>규모</th><th>구성 · 라벨</th><th>라벨 품질</th></tr></thead>
             <tbody>
               <tr><td>RAGAS 공시 셋</td><td>20건</td><td>OpenDART 실제 공시, 5개 유형(CB·BW, 유상증자, 최대주주 변경, 공급계약, 잠정실적) × 발행사 4곳. 질문·기준 답변·관련/비관련 발췌</td><td>—</td></tr>
-              <tr><td>답변 검증 문항</td><td>30문항 · Judge 보정 라벨 80개</td><td>가상 회사·기사·공시·계좌로 만든 문항. 라벨 supported 40 / mislabeled 15 / unsupported 14 / contradicted 11</td><td>라벨 파일의 사람 검수 표시(reviewed)가 false</td></tr>
+              <tr><td>답변 검증 문항</td><td>30문항 · Judge 보정 라벨 80개</td><td>가상 회사·기사·공시·계좌로 만든 문항. 라벨 supported 40 / mislabeled 15 / unsupported 14 / contradicted 11</td><td>사람 검수 전</td></tr>
               <tr><td>검색 평가셋</td><td>61질문 · 11개 기업 · 공시 498건 · 청크 94,704개</td><td>2026-08-01 – 11-27의 해당 기업 공시 전부(유형 필터 없음). 질문당 같은 기업 후보 청크 중앙값 5,879개, 정답 청크 중앙값 3개</td><td>LLM 블라인드 재라벨 + 제3자 LLM 판정, 사람 검수 없음(1차 라벨과 청크 일치 Jaccard 0.508)</td></tr>
             </tbody>
             <caption>정답 청크가 수천 개 중 몇 개뿐인 극단적 불균형이라, 기업 범위 안에서도 상위 k개에 정답이 들어오는지가 검색 품질의 핵심입니다.</caption>
@@ -107,7 +113,7 @@
             </tbody>
             <caption>Gemini는 DashScope가 403·429·할당량 오류, 시간초과, 5xx를 낼 때만 한 번 호출합니다. 안전 필터 차단·빈 응답·스키마 불일치는 모두 LLMUnavailable로 일원화합니다.</caption>
           </table></div>
-          <ul class="pd-points"><li>공시 검색은 기업 범위 Exact Scan(코사인) + Kiwi 형태소 GIN 랭킹을 합산해 후보 32개를 뽑고 리랭커로 상위 5개를 고릅니다(선택 근거는 05).</li><li>임베딩·리랭커는 클라우드 API 대신 로컬 GPU에 올려 공시 청크 수에 비례하는 외부 호출 비용을 없앴습니다.</li><li>답변 모델 비교(qwen4-35b-a3b vs gemini-3.8-flash)는 같은 RAGAS 셋에서 돌릴 수 있게 만들었으나, 저장소에는 qwen4-35b-a3b 결과만 있습니다. Gemini 쪽 비교는 아직 실행하지 않았습니다.</li></ul>
+          <ul class="pd-points"><li>공시 검색은 기업 범위 Exact Scan(코사인) + Kiwi 형태소 GIN 랭킹을 합산해 후보 32개를 뽑고 리랭커로 상위 5개를 고릅니다.</li><li>임베딩·리랭커는 클라우드 API 대신 로컬 GPU에 올려 공시 청크 수에 비례하는 외부 호출 비용을 없앴습니다.</li><li>답변 모델 비교(qwen4-35b-a3b vs gemini-3.8-flash)는 같은 RAGAS 셋에서 돌릴 수 있게 만들었으나, 저장소에는 qwen4-35b-a3b 결과만 있습니다. Gemini 쪽 비교는 아직 실행하지 않았습니다.</li></ul>
           <h3 class="pd-subtitle">평가 결과</h3>
           <div class="pd-table-wrap"><table class="pd-table">
             <thead><tr><th>지표</th><th class="num">목표</th><th class="num">오프라인 dry-run</th><th class="num">실측</th></tr></thead>
@@ -141,7 +147,7 @@
         </section>
         <section class="pd-section" id="decisions" aria-labelledby="decisions-title">
           <h2 id="decisions-title">기술적 의사결정</h2><p class="pd-sec-lead">제약 조건 안에서 어떤 대안을 비교했고 무엇을 포기했는지 정리했습니다.</p>
-          <article class="pd-decision"><p class="pd-kicker">DECISION 01</p><h3>LLM에게 숫자를 만들게 하지 않고, 결정론적 Decimal 엔진 + LLM은 해석만</h3><dl class="pd-kv"><div class="pd-kv-row is-x"><dt>상황</dt><dd>LLM이 만든 숫자는 오류를 탐지할 방법이 없고, 목표인 “정형 수치 오차율 0.0%”를 보장할 수 없음. float 연산은 평단가·비중 계산에서 반올림 결과가 달라질 수 있음</dd></div><div class="pd-kv-row is-x"><dt>선택지</dt><dd>A. LLM이 수치까지 생성<br>B. float 연산 엔진<br>C. I/O 없는 순수 함수 Decimal(prec=64, ROUND_HALF_UP) 엔진</dd></div><div class="pd-kv-row is-choice"><dt>결정</dt><dd><b>C.</b> 모든 수치를 Decimal로 계산하고 API·SSE·Redis·프롬프트가 같은 인코더로 문자열 직렬화. LLM 답변의 숫자는 인용 근거에 있는 값만 통과. 실측 수치 오차 0/80(03 참고)</dd></div><div class="pd-kv-row is-x"><dt>트레이드오프</dt><dd>스코어 규칙을 코드로 명시해야 해 유연성이 떨어짐. 올바른 숫자로 쓴 틀린 설명은 런타임에서 걸러지지 않아, Faithfulness 문제는 별도로 남음</dd></div></dl></article><article class="pd-decision"><p class="pd-kicker">DECISION 02</p><h3>전역 벡터 인덱스 후 필터링 대신, 기업 범위 Exact Scan + 형태소 하이브리드 랭킹</h3><dl class="pd-kv"><div class="pd-kv-row is-x"><dt>상황</dt><dd>공시 질문은 항상 특정 기업에 한정됨. 전역 HNSW로 상위 k개를 자른 뒤 기업 필터를 걸면 해당 기업 청크가 후보에서 빠질 수 있고, 벡터 검색만으로는 CB·BW·보호예수 같은 정확한 용어와 숫자를 놓침. PostgreSQL에는 기본 한국어 FTS 사전이 없음</dd></div><div class="pd-kv-row is-x"><dt>선택지</dt><dd>A. 전역 HNSW + corp_code 사후 필터<br>B. 벡터 검색 단독<br>C. B-tree로 기업·기간 청크를 MATERIALIZED CTE에 먼저 고정 → 코사인 전수 계산 + Kiwi 토큰 GIN ts_rank를 LEFT JOIN 합산</dd></div><div class="pd-kv-row is-choice"><dt>결정</dt><dd><b>C.</b> 키워드가 하나도 맞지 않는 벡터 후보도 남도록 LEFT JOIN, 플래너가 순차 스캔을 고르지 않게 트랜잭션 범위에서 enable_seqscan=off. EXPLAIN 기반 테스트로 실행계획 고정</dd></div><div class="pd-kv-row is-x"><dt>트레이드오프</dt><dd>기업 하나의 청크 수에 비례한 전수 계산 비용을 감수(검색 평가 코퍼스 기준 4개월에 기업당 2,056 – 26,831개). 단일 사용자 보유 종목 범위를 전제로 한 선택이라 사용자·기간이 늘면 재검토 필요</dd></div></dl></article>
+          <article class="pd-decision"><p class="pd-kicker">DECISION 01</p><h3>LLM에게 숫자를 만들게 하지 않고, 결정론적 Decimal 엔진 + LLM은 해석만</h3><dl class="pd-kv"><div class="pd-kv-row is-x"><dt>상황</dt><dd>LLM이 만든 숫자는 오류를 탐지할 방법이 없고, 목표인 “정형 수치 오차율 0.0%”를 보장할 수 없음. float 연산은 평단가·비중 계산에서 반올림 결과가 달라질 수 있음</dd></div><div class="pd-kv-row is-x"><dt>선택지</dt><dd>A. LLM이 수치까지 생성<br>B. float 연산 엔진<br>C. I/O 없는 순수 함수 Decimal(prec=64, ROUND_HALF_UP) 엔진</dd></div><div class="pd-kv-row is-choice"><dt>결정</dt><dd><b>C.</b> 모든 수치를 Decimal로 계산하고 API·SSE·Redis·프롬프트가 같은 인코더로 문자열 직렬화. LLM 답변의 숫자는 인용 근거에 있는 값만 통과. 실측 수치 오차 0/80</dd></div><div class="pd-kv-row is-x"><dt>트레이드오프</dt><dd>스코어 규칙을 코드로 명시해야 해 유연성이 떨어짐. 올바른 숫자로 쓴 틀린 설명은 런타임에서 걸러지지 않아, Faithfulness 문제는 별도로 남음</dd></div></dl></article><article class="pd-decision"><p class="pd-kicker">DECISION 02</p><h3>전역 벡터 인덱스 후 필터링 대신, 기업 범위 Exact Scan + 형태소 하이브리드 랭킹</h3><dl class="pd-kv"><div class="pd-kv-row is-x"><dt>상황</dt><dd>공시 질문은 항상 특정 기업에 한정됨. 전역 HNSW로 상위 k개를 자른 뒤 기업 필터를 걸면 해당 기업 청크가 후보에서 빠질 수 있고, 벡터 검색만으로는 CB·BW·보호예수 같은 정확한 용어와 숫자를 놓침. PostgreSQL에는 기본 한국어 FTS 사전이 없음</dd></div><div class="pd-kv-row is-x"><dt>선택지</dt><dd>A. 전역 HNSW + corp_code 사후 필터<br>B. 벡터 검색 단독<br>C. B-tree로 기업·기간 청크를 MATERIALIZED CTE에 먼저 고정 → 코사인 전수 계산 + Kiwi 토큰 GIN ts_rank를 LEFT JOIN 합산</dd></div><div class="pd-kv-row is-choice"><dt>결정</dt><dd><b>C.</b> 키워드가 하나도 맞지 않는 벡터 후보도 남도록 LEFT JOIN, 플래너가 순차 스캔을 고르지 않게 트랜잭션 범위에서 enable_seqscan=off. EXPLAIN 기반 테스트로 실행계획 고정</dd></div><div class="pd-kv-row is-x"><dt>트레이드오프</dt><dd>기업 하나의 청크 수에 비례한 전수 계산 비용을 감수(검색 평가 코퍼스 기준 4개월에 기업당 2,056 – 26,831개). 단일 사용자 보유 종목 범위를 전제로 한 선택이라 사용자·기간이 늘면 재검토 필요</dd></div></dl></article>
         </section>
         <section class="pd-section" id="troubleshooting" aria-labelledby="troubleshooting-title">
           <h2 id="troubleshooting-title">트러블슈팅</h2>

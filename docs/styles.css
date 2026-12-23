@@ -467,3 +467,16 @@ img,svg{max-width:100%}
 .section-projects .project-meta dd{word-break:keep-all;text-wrap:pretty}
 @media(max-width:640px){.section-projects .project-tagline{font-size:15.5px;margin-bottom:16px}}
 .nw{white-space:nowrap}
+
+/* 강점: 근거가 되는 프로젝트로 바로 이어지는 네 가지 요약 */
+.strength-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:52px 56px;max-width:1080px}
+.strength h3{margin:0 0 14px;font:700 22px/1.45 "Noto Sans KR",var(--body);letter-spacing:-.02em;color:var(--ink);word-break:keep-all}
+.strength p{margin:0;font-size:16px;line-height:1.85;color:#4D5965;word-break:keep-all;text-wrap:pretty}
+.strength-links{display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:16px}
+.strength-links a{font:600 14px "Noto Sans KR",var(--body);color:var(--primary);border-bottom:1px solid #B9CCE9;padding-bottom:3px}
+.strength-links a:hover{color:var(--primary-dark);border-color:var(--primary-dark)}
+.section-projects .project-meta .is-result dd{font-weight:600;color:var(--ink)}
+@media(max-width:820px){.strength-list{grid-template-columns:1fr;gap:40px}.strength h3{font-size:20px}.strength p{font-size:15px}}
+/* 좁은 화면에서 기술 이름이 줄바꿈되지 않아 카드가 넘치던 문제 */
+.section-projects .project-card>*{min-width:0}
+.section-projects .tech-chips span{display:inline-block}

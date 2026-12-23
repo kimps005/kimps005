@@ -13,8 +13,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&family=Titillium+Web:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../../styles.css?v=minimal-20261125" />
-  <link rel="stylesheet" href="../../project.css?v=shots-20261223" />
+  <link rel="stylesheet" href="../../styles.css?v=strength-20261223" />
+  <link rel="stylesheet" href="../../project.css?v=brief-20261223" />
   <script defer src="../../project.js?v=minimal-20261125"></script>
 </head>
 <body class="pd-page">
@@ -48,6 +48,12 @@
         <section class="pd-section" id="overview" aria-labelledby="overview-title">
           <h2 id="overview-title">프로젝트 개요</h2>
           <p class="pd-intro">Unity로 만든 식당에서 AI 직원이 카메라 화면을 보고 음식을 서빙하고 빈 트레이를 치우도록 학습시킨 프로젝트입니다. 화면과 지시문을 받아 행동을 출력하는 VLA(Vision-Language-Action) 모델을 사용했습니다. 사람이 직접 조종한 시연 데이터를 모아 파인튜닝하고, 실패 원인을 수치로 분석해 재학습한 뒤, 작업을 단계별로 나누고 VLM으로 대상을 확인하는 구조로 확장했습니다.</p>
+          <h3 class="pd-subtitle">핵심 요약</h3>
+          <dl class="pd-brief">
+            <div><dt>문제</dt><dd>1차 모델은 트레이를 10번 중 10번 집었지만 서빙은 한 번도 성공하지 못했고, 어디서 실패하는지 알 방법이 없었습니다.</dd></div>
+            <div><dt>해결</dt><dd>손님과의 거리별로 모델 출력을 기록해, 손님을 못 찾는 것이 아니라 손님 앞에서 서빙 동작을 하지 않는 것이 원인임을 찾았습니다. 이에 맞춰 손실 함수를 다시 설계하고 재학습했습니다.</dd></div>
+            <div><dt>결과</dt><dd>방향 힌트를 준 10회 평가에서 <b>서빙 성공이 0–2회에서 3회로 늘었습니다.</b> 50회로 늘려 재보니 13회(26%)라 충분하지 않다고 판단했고, 작업을 단계별로 나누는 구조로 바꿨습니다.</dd></div>
+          </dl>
           <h3 class="pd-subtitle">배경 · 문제</h3>
           <p>손님이 머리 위 번호표를 달고 주문하면, AI 직원이 카메라 화면만 보고 맞는 트레이를 집어 그 손님에게 가져다주고 빈 트레이를 치우는 것이 목표였습니다. 사람 시연으로 학습한 1차 모델은 첫 평가에서 트레이를 10번 중 10번 집었지만 서빙은 한 번도 성공하지 못했습니다. 손님을 못 찾은 것인지, 찾고도 서빙 동작을 하지 않은 것인지 구분할 방법이 없었고, 평가 도구도 잘 나온 결과만 인용하기 쉬운 구조였습니다.</p>
           <dl class="pd-info">
@@ -124,7 +130,7 @@
         </section>
         <section class="pd-section" id="decisions" aria-labelledby="decisions-title">
           <h2 id="decisions-title">기술적 의사결정</h2><p class="pd-sec-lead">제약 조건 안에서 어떤 대안을 비교했고 무엇을 포기했는지 정리했습니다.</p>
-          <article class="pd-decision"><p class="pd-kicker">DECISION 01</p><h3>모델 구조를 바꾸기 전에, 방향을 알려 주고 실패 원인부터 확인</h3><dl class="pd-kv"><div class="pd-kv-row is-x"><dt>상황</dt><dd>번호표를 보고 손님에게 도착하기까지 약 70프레임(7초)이 걸리는데, 모델이 참고할 수 있는 과거 화면은 최대 2장. 방향 힌트를 줘도 손님이 화면 밖이면 ‘안 보임’만 표시돼(81.7%) 도움이 되지 않았음</dd></div><div class="pd-kv-row is-x"><dt>선택지</dt><dd>A. 과거 화면을 기억하는 구조를 추가하고 재학습<br>B. 직원 뒤쪽에 카메라를 두고 방향을 판정 (직원 몸이 시야를 가려 제외)<br>C. 모델 입력 화면은 그대로 두고, 방향 판정용 카메라의 시야각만 60°에서 100°로 확대</dd></div><div class="pd-kv-row is-choice"><dt>결정</dt><dd><b>C.</b> 재학습 없이 ‘안 보임’을 81.7%에서 67.2%로 줄였지만 서빙은 여전히 0/10. 문제가 손님을 찾는 과정이 아니라 손님 앞에서 서빙하지 않는 데 있음을 확인</dd></div><div class="pd-kv-row is-x"><dt>트레이드오프</dt><dd>방향 힌트는 게임 내부의 손님 좌표로 계산하므로 카메라만으로 판단한 결과가 아니고, 넓은 시야각의 힌트는 학습 때 없던 입력임. 그래서 실제 성능이 아닌 상한선을 확인하는 실험으로만 해석</dd></div></dl></article><article class="pd-decision"><p class="pd-kicker">DECISION 02</p><h3>가중치만 낮추지 않고, 불균형 보정과 출력 완화를 분리한 손실 함수 설계</h3><dl class="pd-kv"><div class="pd-kv-row is-x"><dt>상황</dt><dd>모델이 예측한 상호작용 확률이 0 아니면 1로만 나옴(06 참고). 팀에서는 드문 상호작용 데이터에 주던 가중치(pos_weight)를 51.46에서 25로 낮추자는 의견이 있었음</dd></div><div class="pd-kv-row is-x"><dt>선택지</dt><dd>A. 가중치만 낮추기 (이미 0으로 굳은 확률은 올릴 수 없음)<br>B. 라벨 스무딩을 기존 가중치 방식에 그대로 적용 (누르면 안 되는 프레임도 확률 0.73으로 학습돼, 실행 기준 0.5를 넘음)<br>C. 정답값은 스무딩으로 완화하고, 가중치는 원래 정답을 기준으로 따로 곱하기</dd></div><div class="pd-kv-row is-choice"><dt>결정</dt><dd><b>C.</b> 누르면 안 되는 프레임은 0.05, 눌러야 하는 프레임은 0.95로 학습되는 것을 CPU에서 수치로 검증한 뒤 본학습 진행</dd></div><div class="pd-kv-row is-x"><dt>트레이드오프</dt><dd>GPU 비용이 제한돼 방향 힌트 비율 변경까지 한 번에 학습했기 때문에, 각 변경의 효과를 따로 확인하지 못함. 확률 쏠림도 학습 데이터에서만 풀리고 실제 실행에서는 남음</dd></div></dl></article>
+          <article class="pd-decision"><p class="pd-kicker">DECISION 01</p><h3>모델 구조를 바꾸기 전에, 방향을 알려 주고 실패 원인부터 확인</h3><dl class="pd-kv"><div class="pd-kv-row is-x"><dt>상황</dt><dd>번호표를 보고 손님에게 도착하기까지 약 70프레임(7초)이 걸리는데, 모델이 참고할 수 있는 과거 화면은 최대 2장. 방향 힌트를 줘도 손님이 화면 밖이면 ‘안 보임’만 표시돼(81.7%) 도움이 되지 않았음</dd></div><div class="pd-kv-row is-x"><dt>선택지</dt><dd>A. 과거 화면을 기억하는 구조를 추가하고 재학습<br>B. 직원 뒤쪽에 카메라를 두고 방향을 판정 (직원 몸이 시야를 가려 제외)<br>C. 모델 입력 화면은 그대로 두고, 방향 판정용 카메라의 시야각만 60°에서 100°로 확대</dd></div><div class="pd-kv-row is-choice"><dt>결정</dt><dd><b>C.</b> 재학습 없이 ‘안 보임’을 81.7%에서 67.2%로 줄였지만 서빙은 여전히 0/10. 문제가 손님을 찾는 과정이 아니라 손님 앞에서 서빙하지 않는 데 있음을 확인</dd></div><div class="pd-kv-row is-x"><dt>트레이드오프</dt><dd>방향 힌트는 게임 내부의 손님 좌표로 계산하므로 카메라만으로 판단한 결과가 아니고, 넓은 시야각의 힌트는 학습 때 없던 입력임. 그래서 실제 성능이 아닌 상한선을 확인하는 실험으로만 해석</dd></div></dl></article><article class="pd-decision"><p class="pd-kicker">DECISION 02</p><h3>가중치만 낮추지 않고, 불균형 보정과 출력 완화를 분리한 손실 함수 설계</h3><dl class="pd-kv"><div class="pd-kv-row is-x"><dt>상황</dt><dd>모델이 예측한 상호작용 확률이 0 아니면 1로만 나옴. 팀에서는 드문 상호작용 데이터에 주던 가중치(pos_weight)를 51.46에서 25로 낮추자는 의견이 있었음</dd></div><div class="pd-kv-row is-x"><dt>선택지</dt><dd>A. 가중치만 낮추기 (이미 0으로 굳은 확률은 올릴 수 없음)<br>B. 라벨 스무딩을 기존 가중치 방식에 그대로 적용 (누르면 안 되는 프레임도 확률 0.73으로 학습돼, 실행 기준 0.5를 넘음)<br>C. 정답값은 스무딩으로 완화하고, 가중치는 원래 정답을 기준으로 따로 곱하기</dd></div><div class="pd-kv-row is-choice"><dt>결정</dt><dd><b>C.</b> 누르면 안 되는 프레임은 0.05, 눌러야 하는 프레임은 0.95로 학습되는 것을 CPU에서 수치로 검증한 뒤 본학습 진행</dd></div><div class="pd-kv-row is-x"><dt>트레이드오프</dt><dd>GPU 비용이 제한돼 방향 힌트 비율 변경까지 한 번에 학습했기 때문에, 각 변경의 효과를 따로 확인하지 못함. 확률 쏠림도 학습 데이터에서만 풀리고 실제 실행에서는 남음</dd></div></dl></article>
         </section>
         <section class="pd-section" id="troubleshooting" aria-labelledby="troubleshooting-title">
           <h2 id="troubleshooting-title">트러블슈팅</h2>
@@ -132,7 +138,7 @@
           <h3><span class="pd-num">01</span>트레이는 10/10 집는데 서빙은 0/10이던 문제</h3>
           <p class="pd-issue-lead">처음에는 손님을 찾지 못하는 것이 원인이라고 봤지만, 방향을 알려 줘도 결과가 같았습니다.</p>
           <div class="pd-steps">
-            <div class="pd-step is-cause"><h4>원인</h4><ul><li>20회 실행하는 동안 손님 2.5 m 안에서 서빙을 시도한 적이 0회. 0.82 m까지 다가간 적도 있어, 접근은 하지만 서빙 동작을 하지 않는 것으로 확인</li><li>사람이 서빙하던 거리(2.5–4 m)에서 모델이 예측한 상호작용 확률은 최대 0.0000</li><li>손님 앞에서 서빙하는 순간의 학습 데이터가 매우 적었음(03 참고)</li></ul></div>
+            <div class="pd-step is-cause"><h4>원인</h4><ul><li>20회 실행하는 동안 손님 2.5 m 안에서 서빙을 시도한 적이 0회. 0.82 m까지 다가간 적도 있어, 접근은 하지만 서빙 동작을 하지 않는 것으로 확인</li><li>사람이 서빙하던 거리(2.5–4 m)에서 모델이 예측한 상호작용 확률은 최대 0.0000</li><li>손님 앞에서 서빙하는 순간의 학습 데이터가 매우 적었음</li></ul></div>
             <div class="pd-step is-try"><h4>시도</h4><ul><li>시야각을 넓혀 방향 힌트를 보강(05 DECISION 01) → 서빙 0/10으로 변화 없음, 탐색 문제라는 가설 기각</li><li>라벨 스무딩을 기존 가중치 방식에 바로 적용 → 잘못된 동작을 학습하게 되는 오류를 학습 전 수식 검토에서 발견해 폐기</li></ul></div>
             <div class="pd-step is-fix"><h4>해결</h4><ul><li>라벨 스무딩과 가중치를 분리한 손실 함수로 변경하고, 방향 힌트를 보여 주는 비율을 30%에서 90%로 상향</li><li>학습 데이터·seed·step·batch는 1차 모델과 같게 유지하고 재학습</li></ul></div>
             <div class="pd-step is-result"><h4>결과</h4><ul><li>서빙 0–2/10 → 3/10, 2.5 m 이내 서빙 시도 0회 → 3회</li><li>두 가지를 함께 바꿔 각각의 효과는 분리하지 못함</li></ul></div>
