@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&family=Titillium+Web:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../styles.css?v=minimal-20261125" />
-  <link rel="stylesheet" href="../../project.css?v=label-20261127" />
+  <link rel="stylesheet" href="../../project.css?v=hero-20261223" />
   <script defer src="../../project.js?v=minimal-20261125"></script>
 </head>
 <body class="pd-page">
@@ -27,9 +27,8 @@
   <main class="pd-main">
     <section class="pd-hero">
       <div class="pd-hero-text">
-        <p class="pd-tagline">아이 그림이 주인공이 되는 AI 동화 생성 서비스</p>
         <h1>Pic<span>tory</span></h1>
-        <p class="pd-desc">아이의 나이와 고민 상황, 아이가 직접 그린 그림을 입력하면 그 아이가 주인공이 되는 맞춤형 동화를 만들어 주는 생성형 AI 서비스입니다. 이야기와 삽화, 낭독 음성까지 자동으로 만들어지고, 아이가 중간중간 선택을 하며 이야기를 함께 완성해 갑니다.</p>
+        <p class="pd-tagline">아이 그림이 주인공이 되는 AI 동화 생성 서비스</p>
         <p class="pd-award"><span aria-hidden="true">✦</span> 해커톤 대상 (전체 1위) · 2026.11</p>
         <div class="pd-cta"><a class="pd-btn pd-btn-primary" href="https://www.youtube.com/watch?v=YQvHdezsk_4" target="_blank" rel="noopener noreferrer">시연 영상 보기 <span aria-hidden="true">↗</span></a><a class="pd-btn" href="https://github.com/kimps005/Pictory" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div>
       </div>
@@ -50,8 +49,7 @@
       <div class="pd-content">
         <section class="pd-section" id="overview" aria-labelledby="overview-title">
           <h2 id="overview-title">프로젝트 개요</h2>
-          <div class="pd-metrics"><div class="pd-metric"><strong>1위</strong><span>해커톤 대상</span><small>2026.11 · 교내 해커톤</small></div><div class="pd-metric"><strong>3종</strong><span>생성 모델 연동</span><small>Gemini 이야기 · FLUX.2 삽화 · Azure 낭독</small></div><div class="pd-metric"><strong>4편 × 7구간</strong><span>사전 생성 폴백 동화</span><small>Gemini 전면 장애 시 · 프리셋 고민 입력 기준</small></div><div class="pd-metric"><strong>≈6 GB</strong><span>FLUX.2 4bit 로컬 생성 VRAM</span><small>8 GB 노트북 GPU · 본인 검증 (06 참고)</small></div></div>
-          <p class="pd-note">수상 외 수치는 저장소 코드·문서 기준입니다. VRAM은 RTX 5060 Laptop(8 GB)에서 512 px·4 step 생성 중 관측값이며, 이 로컬 서버는 서비스 경로에 적용되지 않았습니다.</p>
+          <p class="pd-intro">아이의 나이와 고민 상황, 아이가 직접 그린 그림을 입력하면 그 아이가 주인공이 되는 맞춤형 동화를 만들어 주는 생성형 AI 서비스입니다. 이야기와 삽화, 낭독 음성까지 자동으로 만들어지고, 아이가 중간중간 선택을 하며 이야기를 함께 완성해 갑니다.</p>
           <h3 class="pd-subtitle">배경 · 문제</h3>
           <p>만 3~8세 아이가 요즘 겪는 고민(치과, 어린이집, 동생 등)을 동화 속 주인공이 대신 겪게 하고, 아이가 중간에 대처 행동을 직접 고르게 하는 서비스입니다. 아이가 그린 그림이 주인공이 되고, 아이의 선택은 부모와의 대화 카드로 이어집니다. 이야기·삽화·낭독 세 종류의 생성 모델을 한 흐름으로 엮어야 해서, 모델 하나가 느리거나 실패해도 읽기 화면이 멈추지 않는 것이 핵심 과제였습니다.</p>
           <dl class="pd-info">

@@ -185,3 +185,9 @@
 .pd-role ul{list-style:none;margin:8px 0 18px;padding:0;display:grid;gap:12px}
 .pd-role ul:last-child{margin-bottom:0}
 .pd-role li strong{display:block;font-weight:700;color:var(--pd-text)}
+
+/* 첫 화면: 프로젝트명 → 한 줄 소개 → 링크. 설명은 프로젝트 개요 첫 문단으로 */
+.pd-hero h1{margin-bottom:18px}
+.pd-hero .pd-tagline{margin:0 0 30px;font-size:19px;line-height:1.6}
+.pd-intro{margin:0;font-size:17px;line-height:1.85;color:var(--pd-text);word-break:keep-all}
+@media(max-width:760px){.pd-hero .pd-tagline{font-size:17px;margin-bottom:24px}.pd-intro{font-size:16px}}

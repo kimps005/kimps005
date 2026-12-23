@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&family=Titillium+Web:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../styles.css?v=minimal-20261125" />
-  <link rel="stylesheet" href="../../project.css?v=role-20261223" />
+  <link rel="stylesheet" href="../../project.css?v=hero-20261223" />
   <script defer src="../../project.js?v=minimal-20261125"></script>
 </head>
 <body class="pd-page">
@@ -27,9 +27,8 @@
   <main class="pd-main">
     <section class="pd-hero">
       <div class="pd-hero-text">
-        <p class="pd-tagline">Unity 시뮬레이션 데이터로 학습한 서빙·수거 VLA 에이전트</p>
         <h1>LET'S HIM <span>COOK!</span></h1>
-        <p class="pd-desc">Unity로 만든 식당에서 AI 직원이 카메라 화면을 보고 음식을 서빙하고 빈 트레이를 치우도록 학습시킨 프로젝트입니다. 화면과 지시문을 받아 행동을 출력하는 VLA(Vision-Language-Action) 모델을 사용했습니다. 사람이 직접 조종한 시연 데이터를 모아 파인튜닝하고, 실패 원인을 수치로 분석해 재학습한 뒤, 작업을 단계별로 나누고 VLM으로 대상을 확인하는 구조로 확장했습니다.</p>
+        <p class="pd-tagline">Unity 시뮬레이션 데이터로 학습한 서빙·수거 VLA 에이전트</p>
         
         <div class="pd-cta"><a class="pd-btn pd-btn-primary" href="https://github.com/kimps005/lets-him-cook" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div>
       </div>
@@ -48,8 +47,7 @@
       <div class="pd-content">
         <section class="pd-section" id="overview" aria-labelledby="overview-title">
           <h2 id="overview-title">프로젝트 개요</h2>
-          <div class="pd-metrics"><div class="pd-metric"><strong>3/10</strong><span>2차 모델 서빙 성공</span><small>1차 모델 0–2/10 · 같은 학습 데이터 · 방향 힌트를 준 조건</small></div><div class="pd-metric"><strong>4.11 m</strong><span>서빙을 시도한 거리(중앙값)</span><small>1차 모델 8.88 m · 사람은 2.53–3.10 m에서 서빙</small></div><div class="pd-metric"><strong>459편</strong><span>사람 시연 학습 데이터</span><small>50,679프레임 · 초당 10회 기록</small></div><div class="pd-metric"><strong>0</strong><span>녹화 프레임 누락</span><small>실측 서빙·수거 시연 기준 · 재생 시 위치·시선 오차 0</small></div></div>
-          <p class="pd-note">서빙 성공률은 Unity에서 모델을 10회 실행한 결과입니다. 손님이 어느 쪽에 있는지 방향 힌트를 준 조건이라 실제 성능이 아닌 상한선에 가깝고, 힌트 없는 결과는 03에 따로 적었습니다.</p>
+          <p class="pd-intro">Unity로 만든 식당에서 AI 직원이 카메라 화면을 보고 음식을 서빙하고 빈 트레이를 치우도록 학습시킨 프로젝트입니다. 화면과 지시문을 받아 행동을 출력하는 VLA(Vision-Language-Action) 모델을 사용했습니다. 사람이 직접 조종한 시연 데이터를 모아 파인튜닝하고, 실패 원인을 수치로 분석해 재학습한 뒤, 작업을 단계별로 나누고 VLM으로 대상을 확인하는 구조로 확장했습니다.</p>
           <h3 class="pd-subtitle">배경 · 문제</h3>
           <p>손님이 머리 위 번호표를 달고 주문하면, AI 직원이 카메라 화면만 보고 맞는 트레이를 집어 그 손님에게 가져다주고 빈 트레이를 치우는 것이 목표였습니다. 사람 시연으로 학습한 1차 모델은 첫 평가에서 트레이를 10번 중 10번 집었지만 서빙은 한 번도 성공하지 못했습니다. 손님을 못 찾은 것인지, 찾고도 서빙 동작을 하지 않은 것인지 구분할 방법이 없었고, 평가 도구도 잘 나온 결과만 인용하기 쉬운 구조였습니다.</p>
           <dl class="pd-info">

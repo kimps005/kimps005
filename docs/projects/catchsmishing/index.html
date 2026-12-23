@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&family=Titillium+Web:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../styles.css?v=minimal-20261125" />
-  <link rel="stylesheet" href="../../project.css?v=label-20261127" />
+  <link rel="stylesheet" href="../../project.css?v=hero-20261223" />
   <script defer src="../../project.js?v=minimal-20261125"></script>
 </head>
 <body class="pd-page">
@@ -27,9 +27,8 @@
   <main class="pd-main">
     <section class="pd-hero">
       <div class="pd-hero-text">
-        <p class="pd-tagline">문자 · 이미지 · QR을 한 번에 분석하는 멀티모달 스미싱 탐지 AI 서비스</p>
         <h1>Catch<span>Smishing</span></h1>
-        <p class="pd-desc">의심스러운 문자 메시지, 문자 캡처 이미지, QR 코드를 올리면 스미싱(문자 사기) 여부를 분석해 위험 점수와 판단 근거를 알려주는 AI 보안 서비스입니다. 문자 내용과 포함된 링크를 함께 살펴 사기 유형을 분류하고, 누구나 이해하기 쉬운 결과로 보여줍니다.</p>
+        <p class="pd-tagline">문자 · 이미지 · QR을 한 번에 분석하는 멀티모달 스미싱 탐지 AI 서비스</p>
         
         <div class="pd-cta"><a class="pd-btn pd-btn-primary" href="https://github.com/kimps005/CatchSmishing" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a><a class="pd-btn" href="https://huggingface.co/kimps005/sms-category-model" target="_blank" rel="noopener noreferrer">Hugging Face 모델 <span aria-hidden="true">↗</span></a></div>
       </div>
@@ -54,8 +53,7 @@
       <div class="pd-content">
         <section class="pd-section" id="overview" aria-labelledby="overview-title">
           <h2 id="overview-title">프로젝트 개요</h2>
-          <div class="pd-metrics"><div class="pd-metric"><strong>−58%</strong><span>모델 파일 크기</span><small>FP32 426.58 → INT8 178.56 MiB</small></div><div class="pd-metric"><strong>−47%</strong><span>단일 추론 p50 지연</span><small>370.97 → 196.40 ms</small></div><div class="pd-metric"><strong>−51%</strong><span>단일 추론 p95 지연</span><small>449.58 → 220.32 ms</small></div><div class="pd-metric"><strong>98.57%</strong><span>INT8 분류 정확도</span><small>FP32 98.68% 대비 −0.11%p</small></div></div>
-          <p class="pd-note">크기·지연: FP32 대비 INT8 동적 양자화, 생성형 SMS 2,800건(유형별 400건) 로컬 벤치마크 — Windows 10 · PyTorch 2.5.1+cpu · x86 엔진 · PyTorch 스레드 1개 · 최대 128토큰, 지연은 워밍업 10회 후 문자 1건씩 140회(유형별 20건) 측정. 정확도도 같은 2,800건 기준이며, 실사용 스미싱 탐지율과는 구분합니다.</p>
+          <p class="pd-intro">의심스러운 문자 메시지, 문자 캡처 이미지, QR 코드를 올리면 스미싱(문자 사기) 여부를 분석해 위험 점수와 판단 근거를 알려주는 AI 보안 서비스입니다. 문자 내용과 포함된 링크를 함께 살펴 사기 유형을 분류하고, 누구나 이해하기 쉬운 결과로 보여줍니다.</p>
           <h3 class="pd-subtitle">배경 · 문제</h3>
           <p>스미싱은 문자 본문뿐 아니라 캡처 이미지, 단축 URL, QR 코드, 기관 사칭 등 여러 형태로 전달되어 본문 키워드만으로는 판단하기 어렵습니다. GPU 없는 CPU 서버에서 빠르게 응답해야 하고, 외부 AI(Gemini)·평판 API가 실패하거나 키가 없어도 결과는 반드시 돌려줘야 했습니다.</p>
           <dl class="pd-info">
@@ -95,7 +93,7 @@
               <tr><td>KLUE BERT FP32</td><td class="num">98.68%</td><td class="num">98.68%</td></tr>
               <tr class="is-ours"><td>KLUE BERT INT8 동적 양자화 (채택)</td><td class="num">98.57% (−0.11%p)</td><td class="num">98.57% (−0.11%p)</td></tr>
             </tbody>
-            <caption>생성형 SMS 2,800건(유형별 400건) 양자화 벤치마크, 배치 32. 모델 카드에 따르면 이 세트는 개발 데이터와 어휘·구조를 공유할 수 있어 일반화 성능 지표가 아니라 FP32↔INT8 비교용입니다.</caption>
+            <caption>생성형 SMS 2,800건(유형별 400건) 양자화 벤치마크, 배치 32. 모델 카드에 따르면 이 세트는 개발 데이터와 어휘·구조를 공유할 수 있어 일반화 성능 지표가 아니라 FP32↔INT8 비교용입니다. 06의 지연 시간은 Windows 10 · PyTorch 2.5.1 CPU · 스레드 1개 · 최대 128토큰 조건에서, 워밍업 10회 후 문자 1건씩 140회 측정한 값입니다.</caption>
           </table></div>
           <h3 class="pd-subtitle">분류 확률 ≠ 스미싱 확률 — 위험 점수 계산</h3>
           <p>분류 모델의 softmax 확률은 최종 점수에 직접 들어가지 않습니다. 카테고리는 ① 유형별 위험 표현 패턴을 고르고 ② URL 점수에 유형 가중치(PERSONAL·WORK 1.0 · PROMOTION 1.1 · DELIVERY 1.2 · GOVERNMENT 1.3 · FINANCE 1.4 · AUTH 1.5)를 곱하는 데만 쓰입니다.</p>
@@ -121,7 +119,7 @@
           <div class="pd-steps">
             <div class="pd-step is-cause"><h4>원인</h4><ul><li>FP32 BERT 체크포인트가 무겁고, 인코더의 Linear 계층을 모두 FP32로 계산</li></ul></div>
             <div class="pd-step is-fix"><h4>해결</h4><ul><li><code>quantize_dynamic</code>으로 Linear 계층만 qint8로 변환(x86/fbgemm 엔진)해 state_dict로 배포</li><li>FP32/INT8을 별도 프로세스·스레드 1개·같은 데이터로 측정해 메모리·지연 비교가 섞이지 않게 함</li></ul></div>
-            <div class="pd-step is-result"><h4>결과</h4><ul><li>모델 크기 −58%, 단일 추론 p50 −47% · p95 −51% (수치는 01 지표 참고), 정확도 손실 −0.11%p (03 참고)</li><li>모델 준비 후 프로세스 메모리(RSS) 1,144.58 → 923.78 MiB (−19.3%)</li><li>배치 처리량 3.02 → 4.34 samples/s</li></ul></div>
+            <div class="pd-step is-result"><h4>결과</h4><ul><li>모델 크기 −58% (426.58 → 178.56 MiB), 단일 추론 p50 −47% (370.97 → 196.40 ms) · p95 −51% (449.58 → 220.32 ms), 정확도 손실 −0.11%p (03 참고)</li><li>모델 준비 후 프로세스 메모리(RSS) 1,144.58 → 923.78 MiB (−19.3%)</li><li>배치 처리량 3.02 → 4.34 samples/s</li></ul></div>
           </div>
         </article>
         </section>

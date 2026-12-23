@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&family=Titillium+Web:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../styles.css?v=minimal-20261125" />
-  <link rel="stylesheet" href="../../project.css?v=role-20261223" />
+  <link rel="stylesheet" href="../../project.css?v=hero-20261223" />
   <script defer src="../../project.js?v=minimal-20261125"></script>
 </head>
 <body class="pd-page">
@@ -27,9 +27,8 @@
   <main class="pd-main">
     <section class="pd-hero">
       <div class="pd-hero-text">
-        <p class="pd-tagline">동승자 하차 순서를 최적화해 차량 내비게이션으로 안내하는 차량용 앱</p>
         <h1>MOA<span>GIL</span></h1>
-        <p class="pd-desc">여러 사람이 한 차에 타고 각자 다른 곳에서 내릴 때, 가장 효율적인 하차 순서를 계산해 차량 내비게이션으로 안내해 주는 동승 경로 최적화 서비스입니다. 동승자는 QR 코드로 앱 설치 없이 목적지를 등록하고, 운전자는 차량 화면에 안내되는 순서대로 이동하면 됩니다.</p>
+        <p class="pd-tagline">동승자 하차 순서를 최적화해 차량 내비게이션으로 안내하는 차량용 앱</p>
         
         <div class="pd-cta"><a class="pd-btn pd-btn-primary" href="https://moagil-eta.vercel.app/" target="_blank" rel="noopener noreferrer">웹 데모 <span aria-hidden="true">↗</span></a><a class="pd-btn" href="https://youtu.be/u-7vw_0MuKI" target="_blank" rel="noopener noreferrer">시연 영상 <span aria-hidden="true">↗</span></a><a class="pd-btn" href="https://github.com/kimps005/MOAGIL" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div>
       </div>
@@ -48,8 +47,7 @@
       <div class="pd-content">
         <section class="pd-section" id="overview" aria-labelledby="overview-title">
           <h2 id="overview-title">프로젝트 개요</h2>
-          <div class="pd-metrics"><div class="pd-metric"><strong>24 → 5</strong><span>순서 비교용 외부 API 호출</span><small>순서별 길찾기 24회 → 지점별 행렬 요청 5회 (동승자 4명)</small></div><div class="pd-metric"><strong>4 / 5</strong><span>동시 참가 요청 중 수락 (정원 4명)</span><small>5건 동시 등록 → 4건 201 · 1건 409</small></div><div class="pd-metric"><strong>39</strong><span>Python 회귀 테스트 통과</span><small>경로 · 세션 · 저장소 · 서버 가드</small></div></div>
-          <p class="pd-note">호출 수는 코드 기준(출발지 + 동승자 4명 = 5지점, 최종 목적지 미지정, 모든 구간이 Kakao 다중 출발지 10 km 반경 안일 때)이며, 선택 순서의 상세 경로 1회는 별도입니다. 동시 등록은 Kakao 연동 브라우저 E2E(Playwright)에서 확인했습니다.</p>
+          <p class="pd-intro">여러 사람이 한 차에 타고 각자 다른 곳에서 내릴 때, 가장 효율적인 하차 순서를 계산해 차량 내비게이션으로 안내해 주는 동승 경로 최적화 서비스입니다. 동승자는 QR 코드로 앱 설치 없이 목적지를 등록하고, 운전자는 차량 화면에 안내되는 순서대로 이동하면 됩니다.</p>
           <h3 class="pd-subtitle">배경 · 문제</h3>
           <p>여러 사람을 한 차로 각자 다른 곳에 내려 줄 때, 운전자는 목적지를 묻고 순서를 정하고 내비게이션을 매번 다시 입력해야 합니다. 동승자가 4명이면 가능한 하차 순서는 24가지이고, 순서마다 길찾기를 조회하면 외부 API 호출과 비용이 순서 수만큼 늘어납니다. 동승자는 QR로 앱 설치 없이 목적지를 등록하고, 서버가 실시간 교통 기준 최단 시간 순서를 계산해 차량 내비게이션에 한 곳씩 넘기는 구조로 이를 풀었습니다.</p>
           <dl class="pd-info">
@@ -91,7 +89,7 @@
               <tr><td>OSRM 공개 서버 · 거리표 1회</td><td class="num">1</td><td class="num">3.10초</td><td>없음 (SLA 없음)</td></tr>
               <tr class="is-ours"><td>Kakao Mobility 다중 출발지 행렬 (채택)</td><td class="num">5</td><td class="num">18.87초</td><td>제공</td></tr>
             </tbody>
-            <caption>계산 시간은 각 방식의 실 API 1회 측정값(OSRM 2026-10-30, Kakao 2026-11-04 검증 기록)으로 24개 순서 비교와 선택 경로 조회를 포함하며, 보장 시간이 아닙니다. 두 값은 다른 날 따로 측정해 좌표·조건이 완전히 같다고 보장할 수 없으므로 대략적인 비교로만 봐야 합니다. NAVER 어댑터는 모의 응답으로만 검증했습니다.</caption>
+            <caption>계산 시간은 각 방식의 실 API 1회 측정값(OSRM 2026-10-30, Kakao 2026-11-04 검증 기록)으로 24개 순서 비교와 선택 경로 조회를 포함하며, 보장 시간이 아닙니다. 두 값은 다른 날 따로 측정해 좌표·조건이 완전히 같다고 보장할 수 없으므로 대략적인 비교로만 봐야 합니다. NAVER 어댑터는 모의 응답으로만 검증했습니다. 호출 수는 동승자 4명, 최종 목적지 미지정, 모든 구간이 10 km 반경 안일 때 기준이며 선택한 순서의 상세 경로 조회 1회는 별도입니다.</caption>
           </table></div>
           <h3 class="pd-subtitle">검증 · 한계</h3>
           <ul class="pd-points"><li>순열 엔진은 정답이 정해진 6×6 비용 행렬을 주입해 검증합니다: 무제약 24개 중 A→B→C→D(5분) 유일 최적, B 우선 시 6개 중 22분 동률 → ID 사전순으로 B→A→C→D 선택. 1~4명에서 후보 수가 n!인지도 확인합니다.</li><li>Kakao 실 API로 서울–오이도 경로와 4명 24개 순서 비교와 우선 하차 조건 반영을 브라우저 E2E로 확인했습니다.</li><li>추천 순서가 실제 이동 시간을 얼마나 줄이는지는 측정하지 않았습니다. 행렬은 조회 시점의 교통 상태이며 미래 교통 예측이 아니고, 요청마다 조회 시각이 조금씩 다릅니다.</li></ul>
