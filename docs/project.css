@@ -176,3 +176,7 @@
 .pd-retro li{position:relative;padding-left:16px}
 .pd-retro li::before{content:"–";position:absolute;left:0;color:var(--pd-mute)}
 .pd-section p+.pd-info,.pd-section p+.pd-table-wrap{margin-top:32px}
+
+/* 상세 페이지 상단 영상: 영상 비율(16:10)에 맞춰 잘리지 않게 표시 */
+.pd-hero-visual .project-visual.visual-shot{min-height:0;height:auto;aspect-ratio:16/10;padding:0;background:#0f172a}
+.pd-table caption .pd-link{color:var(--primary);text-decoration:underline;text-underline-offset:3px}

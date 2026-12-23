@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&family=Titillium+Web:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../styles.css?v=minimal-20261125" />
-  <link rel="stylesheet" href="../../project.css?v=label-20261127" />
+  <link rel="stylesheet" href="../../project.css?v=video-20261223" />
   <script defer src="../../project.js?v=minimal-20261125"></script>
 </head>
 <body class="pd-page">
@@ -34,10 +34,8 @@
         <div class="pd-cta"><a class="pd-btn pd-btn-primary" href="https://github.com/kimps005/lets-him-cook" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div>
       </div>
       <div class="pd-hero-visual">
-        <div class="project-visual visual-vla" aria-hidden="true">
-          <div class="vla-label">PERCEPTION → ACTION</div>
-          <div class="vla-nodes"><span>RGB<br />INPUT</span><i></i><span>VLA<br />MODEL</span><i></i><span>ACTION<br />OUTPUT</span></div>
-          <div class="vla-bottom">VISION · LANGUAGE · ACTION</div>
+        <div class="project-visual visual-shot">
+          <video class="project-shot" autoplay muted loop playsinline controls preload="metadata" poster="../../images/lets-him-cook-poster.webp" width="360" height="224" aria-label="LET'S HIM COOK! Unity 시뮬레이션에서 AI 직원이 서빙하는 장면"><source src="../../images/lets-him-cook.mp4" type="video/mp4" /></video>
         </div>
       </div>
     </section>
@@ -99,7 +97,7 @@
             <thead><tr><th>모델 · 구성</th><th class="num">평가 횟수</th><th class="num">트레이 픽업</th><th class="num">서빙 성공</th></tr></thead>
             <tbody><tr><td>비학습 <code>lerobot/xvla-base</code> (직접 평가)</td><td class="num">100회</td><td class="num">0/100</td><td class="num">0/100</td></tr>
             <tr><td>최종 FSM 모델 (팀원 측정, 제어 조건을 바꿔 가며 반복)</td><td class="num">10회씩 여러 차례</td><td class="num">0–10/10</td><td class="num">0–6/10</td></tr></tbody>
-            <caption>같은 Unity FSM 평가 환경, seed 900000부터. 비학습 모델은 interact 발화도 0회였고 100회 모두 시간 초과로 끝났습니다. 두 모델은 전처리와 행동 출력 구조가 다르고, 학습 모델은 100회 평가를 하지 못해 엄밀한 A/B 비교가 아닙니다.</caption>
+            <caption>같은 Unity FSM 평가 환경, seed 900000부터. 비학습 모델은 interact 발화도 0회였고 100회 모두 시간 초과로 끝났습니다. 두 모델은 전처리와 행동 출력 구조가 다르고, 학습 모델은 100회 평가를 하지 못해 엄밀한 A/B 비교가 아닙니다. 비학습 모델의 <a class="pd-link" href="https://github.com/kimps005/lets-him-cook/blob/main/output/xvla_base_fsm_result_20260819_172828.json" target="_blank" rel="noopener noreferrer">100회 평가 원본 ↗</a></caption>
           </table></div>
           <ul class="pd-points"><li><b>해석</b> 비학습 모델이 한 번도 하지 못한 픽업과 서빙을 학습 모델은 수행했지만, 10회 단위 결과의 편차가 커서 대표 성공률 하나로 말할 수 없습니다.</li><li><b>보조를 늘린 구성</b> 팀원이 앞선 FSM 모델로 측정한 구성(NavMesh 이동 + VLM 번호 판독 + 코드 픽업)은 서빙 34/50(68%)이었습니다. 모델 단독이 아닌 시스템 성공률이라 위 표와 분리했습니다.</li></ul>
         </section>

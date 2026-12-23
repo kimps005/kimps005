@@ -69,7 +69,7 @@
 | **01 · [CatchSmishing](https://github.com/kimps005/CatchSmishing)**<br/>AI Security / NLP | 문자·캡처 이미지·QR을 분석해 스미싱 위험 정보를 제공하는 서비스 | **7개 문자 유형 분류 96.18%** · INT8 모델 크기 **약 58%↓**, 로컬 p50 지연 **약 47%↓** |
 | **02 · Pictory**<br/>Generative AI<br/>[▶ 시연 영상](https://www.youtube.com/watch?v=YQvHdezsk_4) | 아이가 그린 그림을 캐릭터로 활용해 동화와 음성을 생성하는 서비스 | LLM · 이미지 생성 · 한국어 TTS<br/>**2026 해커톤 대상(1위)** |
 | **03 · [EGGG](https://github.com/dainyeyo/miniproject)**<br/>Real-time Web | AI 그림 퀴즈를 여러 사용자가 함께 즐기는 멀티플레이 웹게임 | **Polling → WebSocket** 전환 · 채팅·타이머 오류 해결 |
-| **04 · LET'S HIM COOK!**<br/>VLA / Simulation | Unity 식당에서 서빙·트레이 수거 동작을 학습하는 VLA 실험 | **X-VLA 파인튜닝** · 서빙 300 + 수거 300 에피소드 수집 |
+| **04 · [LET'S HIM COOK!](https://github.com/kimps005/lets-him-cook)**<br/>VLA / Simulation | Unity 식당에서 서빙·트레이 수거 동작을 학습하는 VLA 실험 | **X-VLA 파인튜닝** · 서빙 300 + 수거 300 에피소드 수집 |
 | **05 · MOAGIL**<br/>Route Optimization | QR로 동승자 목적지를 모아 하차 순서를 계산하는 차량용 서비스 | 최대 **4개 목적지, 24가지 순서(4!)** 비교 설계 |
 
 ### Implementation & Results (구현·성과 상세)
@@ -139,7 +139,9 @@
 - **데이터:** 약 10Hz RGB·상태·행동 수집. 초기 459개 에피소드 / 50,679프레임 기록
 - **과업 재설계:** 서빙 **300** + 수거 **300** 에피소드로 학습 대상을 분리
 - **시스템 분리:** 대기·게임 상태는 Unity 규칙 로직으로 처리하고 모델 학습을 핵심 행동에 집중
-- **검증:** 텔레오퍼레이션·데이터 수집 및 학습 실험. 자율 동작 성공률은 별도 검증되지 않음
+- **검증:** Unity 롤아웃으로 자율 동작 평가. 방향 힌트를 준 X-VLA v2는 서빙 **13/50(26%)**, 힌트 없는 조건은 1/10
+- **FSM 전환 이후:** 비학습 모델은 서빙 0/100, 최종 FSM 모델은 10회 평가마다 0–6/10 (팀원 측정, 엄밀한 A/B 비교 아님)
+- **상세:** [포트폴리오 페이지](https://kimps005.github.io/kimps005/projects/lets-him-cook/)
 
 </details>
 
