@@ -180,3 +180,8 @@
 /* 상세 페이지 상단 영상: 영상 비율(16:10)에 맞춰 잘리지 않게 표시 */
 .pd-hero-visual .project-visual.visual-shot{min-height:0;height:auto;aspect-ratio:16/10;padding:0;background:#0f172a}
 .pd-table caption .pd-link{color:var(--primary);text-decoration:underline;text-underline-offset:3px}
+
+/* 내 역할: 항목별 목록 */
+.pd-role ul{list-style:none;margin:8px 0 18px;padding:0;display:grid;gap:12px}
+.pd-role ul:last-child{margin-bottom:0}
+.pd-role li strong{display:block;font-weight:700;color:var(--pd-text)}
