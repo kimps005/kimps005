@@ -471,6 +471,7 @@ button.hero-email{background:none;border-width:0 0 1px;border-radius:0;cursor:po
 
 /* 강점: 근거가 되는 프로젝트로 바로 이어지는 네 가지 요약 */
 .strength-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:52px 56px;max-width:1080px}
+.strength{border-top:3px solid #9DB3DB;padding-top:22px}
 .strength h3{margin:0 0 14px;font:700 22px/1.45 "Noto Sans KR",var(--body);letter-spacing:-.02em;color:var(--ink);word-break:keep-all}
 .strength p{margin:0;font-size:16px;line-height:1.85;color:#4D5965;word-break:keep-all;text-wrap:pretty}
 .section-projects .project-meta .is-result dd{font-weight:600;color:var(--ink)}
