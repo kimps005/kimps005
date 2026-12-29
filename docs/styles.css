@@ -481,21 +481,3 @@ button.hero-email{background:none;border-width:0 0 1px;border-radius:0;cursor:po
 /* 좁은 화면에서 기술 이름이 줄바꿈되지 않아 카드가 넘치던 문제 */
 .section-projects .project-card>*{min-width:0}
 .section-projects .tech-chips span{display:inline-block}
-
-/* Hero: oversized name fills the first screen, details sit on a footer row */
-.hero-section{align-items:stretch;padding-top:clamp(40px,7vh,76px);padding-bottom:clamp(36px,6vh,64px)}
-.hero-body{max-width:none;display:flex;flex-direction:column;justify-content:space-between;gap:clamp(24px,4vh,48px)}
-.hero-role{margin:0;font-size:clamp(18px,1.9vw,26px)}
-.hero-name{font-size:clamp(72px,min(18vw,27vh),320px);line-height:.92;letter-spacing:-.05em;margin:0 0 0 -.04em}
-.hero-name>span{display:block}
-.hero-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:32px 48px;flex-wrap:wrap;padding-top:clamp(22px,3.4vh,34px);border-top:1px solid var(--line)}
-.hero-statement{margin:0;font-size:clamp(16px,1.4vw,20px)}
-.hero-statement .hero-lead{font-size:clamp(23px,2.5vw,38px);line-height:1.35;letter-spacing:-.03em}
-.hero-contact{display:flex;flex-direction:column;align-items:flex-start}
-.hero-contact .hero-email{font-size:16px}
-.hero-contact .hero-actions{margin-top:20px}
-@media(max-width:640px){
-  .hero-name{font-size:clamp(72px,27vw,150px)}
-  .hero-statement{font-size:15.5px}
-  .hero-statement .hero-lead{font-size:clamp(21px,6vw,27px)}
-}
