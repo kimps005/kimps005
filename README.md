@@ -4,7 +4,8 @@
   <img width="100%" src="https://capsule-render.vercel.app/api?type=waving&height=290&section=header&color=0:0f172a,100:1d4ed8&text=CHOI%20MINSU&fontColor=ffffff&fontSize=48&fontAlignY=36&desc=AI%20Engineering%20%7C%20Models%20to%20Services&descSize=19&descAlignY=58" alt="CHOI MINSU — AI Engineering" />
 
   <p>협성대학교 컴퓨터공학과 · 2027.02 졸업 예정</p>
-  <p>AI 서비스 개발자<br/>
+  <p>AI 개발자<br/>
+  LLM · RAG · 데이터 전처리 · 파인튜닝 · 모델 경량화 · 서비스 배포<br/>
   <b>좋은 AI는 문제 정의에서 시작합니다.</b><br/>
   무엇이 불편한지부터 찾고, 맞는 기술을 골라 서비스로 완성합니다.</p>
   <p>
