@@ -13,8 +13,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&family=Titillium+Web:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=strength-20261223" />
-  <script defer src="./script.js"></script>
+  <link rel="stylesheet" href="./styles.css?v=20261229-copy" />
+  <script defer src="./script.js?v=20261229-copy"></script>
 </head>
 <body>
   <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
@@ -60,10 +60,15 @@
           <p class="hero-lead">좋은 AI는 문제 정의에서 시작합니다.</p>
           <p>무엇이 불편한지부터 찾고, 맞는 기술을 골라 서비스로 완성합니다.</p>
         </div>
-        <a class="hero-email" href="mailto:kimps005@gmail.com"><span class="hero-email-label">EMAIL</span><span>kimps005@gmail.com</span><span aria-hidden="true">↗</span></a>
+        <button class="hero-email" id="copy-email" type="button" data-email="kimps005@gmail.com" aria-label="이메일 주소 kimps005@gmail.com 복사">
+          <span class="hero-email-label">EMAIL</span><span class="hero-email-address">kimps005@gmail.com</span>
+          <svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>
+          <svg class="icon-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          <span class="copy-status" role="status"></span>
+        </button>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#projects">프로젝트 보기 <span aria-hidden="true">↘</span></a>
-          <a class="btn btn-secondary" href="https://github.com/kimps005" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-primary" href="#projects">프로젝트 보기</a>
+          <a class="btn btn-secondary" href="https://github.com/kimps005" target="_blank" rel="noopener noreferrer"><img src="https://cdn.simpleicons.org/github/2563EB" alt="" width="17" height="17" />GitHub</a>
         </div>
       </div>
     </section>

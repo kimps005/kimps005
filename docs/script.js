@@ -88,4 +88,37 @@
   document.querySelectorAll("#year, .footer-year").forEach((el) => {
     el.textContent = currentYear;
   });
+
+  const copyEmail = document.getElementById("copy-email");
+  if (copyEmail) {
+    const status = copyEmail.querySelector(".copy-status");
+    let resetTimer;
+    const copyText = async (text) => {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch {
+        const area = document.createElement("textarea");
+        area.value = text;
+        area.style.cssText = "position:fixed;opacity:0";
+        document.body.append(area);
+        area.select();
+        let ok = false;
+        try { ok = document.execCommand("copy"); } catch { ok = false; }
+        area.remove();
+        copyEmail.focus();
+        return ok;
+      }
+    };
+    copyEmail.addEventListener("click", async () => {
+      const ok = await copyText(copyEmail.dataset.email);
+      copyEmail.classList.toggle("copied", ok);
+      status.textContent = ok ? "복사됨" : "복사하지 못했어요";
+      clearTimeout(resetTimer);
+      resetTimer = setTimeout(() => {
+        copyEmail.classList.remove("copied");
+        status.textContent = "";
+      }, 2000);
+    });
+  }
 })();
