@@ -215,3 +215,12 @@
 .pd-layout>*{min-width:0}
 .pd-page .tech-chips span{overflow-wrap:anywhere;white-space:normal}
 .pd-section>p{word-break:keep-all;line-height:1.85;text-wrap:pretty}
+
+/* Architecture diagram — connected components inside a deployment boundary */
+.pd-arch{margin:36px 0 0}
+.pd-arch-scroll{overflow-x:auto}
+.pd-arch svg{display:block;width:100%;min-width:700px;height:auto;font-family:"Noto Sans KR",var(--body)}
+.pd-arch figcaption{display:flex;align-items:center;gap:8px;margin-top:16px;font-size:14px;color:var(--pd-sub)}
+.pd-arch figcaption i{width:14px;height:14px;border:2px solid var(--primary);border-radius:4px;background:#EFF6FF}
+.pd-arch figcaption span{display:none;margin-left:auto}
+@media(max-width:760px){.pd-arch figcaption span{display:inline}}
