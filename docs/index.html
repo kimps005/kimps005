@@ -72,24 +72,24 @@
       <div class="section-heading reveal"><h2 id="strengths-title">STRENGTHS<span class="heading-period">.</span></h2></div>
       <div class="strength-list">
         <article class="strength reveal">
-          <h3>실패 원인을 수치로 찾아 고칩니다</h3>
-          <p>서빙에 계속 실패하던 AI 직원의 출력을 손님과의 거리별로 기록해, 길을 못 찾는 것이 아니라 손님 앞에서 동작을 하지 않는 것이 원인임을 밝혔습니다. 손실 함수를 고쳐 10번 중 3번까지 성공했지만, 50번으로 늘려 재보니 26%라 작업을 단계별로 나누는 구조로 바꿨습니다.</p>
+          <h3>근거로 답하는 LLM 서비스를 만듭니다</h3>
+          <p>공시를 검색해 답하는 RAG와 LangGraph 에이전트를 만들었습니다. 숫자는 LLM 대신 계산 엔진이 맡고, 근거 없는 주장은 답변에서 뺍니다. 검색 정밀도(Context Precision)는 0.975였습니다.</p>
+          <div class="strength-links"><a href="./projects/finguard-ai/">FinGuard AI <span aria-hidden="true">→</span></a></div>
+        </article>
+        <article class="strength reveal">
+          <h3>서버부터 배포까지 직접 완성합니다</h3>
+          <p>서버, QR 웹, 차량 앱을 혼자 만들고 웹을 배포했습니다. FinGuard AI는 FastAPI와 Docker로 구성하고, GitHub Actions로 자동 검사합니다.</p>
+          <div class="strength-links"><a href="./projects/moagil/">MOAGIL <span aria-hidden="true">→</span></a><a href="./projects/finguard-ai/">FinGuard AI <span aria-hidden="true">→</span></a></div>
+        </article>
+        <article class="strength reveal">
+          <h3>모델을 직접 학습하고 가볍게 만듭니다</h3>
+          <p>KLUE BERT를 파인튜닝해 문자를 7개 유형으로 분류했습니다. INT8 양자화로 CPU 추론 시간을 47% 줄였고 정확도 하락은 0.11%p였습니다.</p>
+          <div class="strength-links"><a href="./projects/catchsmishing/">CatchSmishing <span aria-hidden="true">→</span></a></div>
+        </article>
+        <article class="strength reveal">
+          <h3>AI 성능을 수치로 검증하고 개선합니다</h3>
+          <p>서빙에 실패하던 AI 직원의 출력을 손님과의 거리별로 분석해, 손님 앞에서 동작을 하지 않는 것이 원인임을 찾고 손실 함수를 고쳤습니다. 10번 중 3번 성공한 뒤에도 50번으로 늘려 검증했고, 성공률이 26%에 그쳐 작업을 단계별로 나누는 구조로 바꿨습니다.</p>
           <div class="strength-links"><a href="./projects/lets-him-cook/">LET'S HIM COOK! <span aria-hidden="true">→</span></a></div>
-        </article>
-        <article class="strength reveal">
-          <h3>모델을 가볍게 만들고, 재보고 고릅니다</h3>
-          <p>문자 분류 모델을 INT8로 양자화해 크기를 58%, CPU 추론 시간을 47% 줄였고 정확도 하락은 0.11%p였습니다. 이미지 생성 모델은 4비트로 양자화해 8 GB 노트북 GPU에서 돌려 본 뒤, 더 빨랐던 API를 선택했습니다.</p>
-          <div class="strength-links"><a href="./projects/catchsmishing/">CatchSmishing <span aria-hidden="true">→</span></a><a href="./projects/pictory/">Pictory <span aria-hidden="true">→</span></a></div>
-        </article>
-        <article class="strength reveal">
-          <h3>AI에게 모든 걸 맡기지 않습니다</h3>
-          <p>틀리면 안 되는 일은 코드가 맡게 합니다. 금융 진단의 숫자는 LLM 대신 계산 엔진이 계산하고, 근거 없는 주장은 답변에서 뺍니다. 동화 삽화는 주인공이 빠졌는지 검사해, 빠졌으면 다시 그리거나 원본 그림을 합성합니다.</p>
-          <div class="strength-links"><a href="./projects/finguard-ai/">FinGuard AI <span aria-hidden="true">→</span></a><a href="./projects/pictory/">Pictory <span aria-hidden="true">→</span></a></div>
-        </article>
-        <article class="strength reveal">
-          <h3>기획부터 배포까지 혼자 완성합니다</h3>
-          <p>하차 순서 엔진, 서버, QR 모바일 웹, 차량 앱을 혼자 기획하고 만들었습니다. 여러 명이 동시에 등록해도 정원과 순서가 어긋나지 않게 처리했고, 웹은 배포하고 차량 앱은 에뮬레이터에서 내비게이션 연동까지 확인했습니다.</p>
-          <div class="strength-links"><a href="./projects/moagil/">MOAGIL <span aria-hidden="true">→</span></a></div>
         </article>
       </div>
     </section>
