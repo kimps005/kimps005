@@ -6,8 +6,6 @@
 .pd-topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;height:60px;padding:0 clamp(20px,4vw,56px);background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--pd-rule)}
 .pd-back{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--pd-sub);transition:color .18s}
 .pd-back:hover{color:var(--primary)}
-.pd-brand{font:800 24px var(--display);letter-spacing:-.07em;color:#26313B}
-.pd-brand span{color:var(--primary)}
 
 .pd-main{max-width:1120px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
 
