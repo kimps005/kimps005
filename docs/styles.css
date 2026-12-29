@@ -67,8 +67,7 @@ img,svg{max-width:100%}
   pointer-events:none;
 }
 .hero-body{position:relative;width:100%;max-width:1200px;padding:0}
-.hero-name{font:700 clamp(62px,7vw,100px)/1.06 var(--display);letter-spacing:-.045em;margin:0 0 20px;white-space:nowrap}
-.hero-name>span{color:var(--primary)}
+.hero-name{font:800 clamp(60px,6.4vw,92px)/1.15 "Noto Sans KR",var(--body);letter-spacing:-.05em;margin:0 0 16px -.04em;white-space:nowrap}
 .hero-statement{max-width:900px;font-size:clamp(16px,1.55vw,18px);letter-spacing:-.01em;line-height:1.75;margin:clamp(20px,3.5vh,32px) 0 22px;word-break:keep-all}
 .hero-statement p{margin:0}
 .hero-statement p+p{margin-top:9px}
@@ -262,7 +261,7 @@ button.hero-email{background:none;border-width:0 0 1px;border-radius:0;cursor:po
   .nav-link{font-size:21px}
   .nav-link.active::before{left:-18px}
   .section{padding-left:45px;padding-right:45px}
-  .hero-name{font-size:clamp(57px,7vw,94px)}
+  .hero-name{font-size:clamp(57px,6.4vw,86px)}
   .project-card{grid-template-columns:minmax(0,1fr) minmax(260px,.78fr)}
 }
 @media(max-width:1020px){
@@ -297,8 +296,7 @@ button.hero-email{background:none;border-width:0 0 1px;border-radius:0;cursor:po
   .section{padding:72px 23px 83px}
   .hero-section{padding-top:24px;padding-bottom:28px;min-height:calc(100svh - 66px)}
   .hero-body{padding:0}
-  .hero-name{font-size:clamp(57px,12vw,75px);letter-spacing:-.035em;white-space:normal;line-height:1.04;margin-bottom:18px}
-  .hero-name>span{display:block}
+  .hero-name{font-size:clamp(57px,16vw,72px);margin-bottom:12px}
   .hero-statement{font-size:clamp(15px,4vw,18px);line-height:1.8;margin-top:18px;margin-bottom:16px}
   .hero-statement p+p{margin-top:10px}
   .hero-email{font-size:13px;gap:8px}
