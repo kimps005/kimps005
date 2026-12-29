@@ -75,6 +75,8 @@ img,svg{max-width:100%}
 .hero-statement{max-width:900px;font-size:clamp(16px,1.55vw,18px);letter-spacing:-.01em;line-height:1.75;margin:clamp(20px,3.5vh,32px) 0 22px;word-break:keep-all}
 .hero-statement p{margin:0}
 .hero-statement p+p{margin-top:9px}
+.hero-role{margin:10px 0 0;font-size:clamp(15px,1.4vw,17px);font-weight:700;color:var(--primary)}
+.hero-statement .hero-lead{font-size:clamp(20px,2.1vw,26px);font-weight:800;line-height:1.45;color:#163956}
 .hero-statement strong{font-weight:800;color:#163956}
 .hero-email{display:inline-flex;align-items:center;gap:12px;min-height:34px;padding:2px 0 8px;color:var(--primary);border-bottom:1px solid #A4C5E9;font:700 14px/1.55 var(--display);transition:color .2s,border-color .2s}
 .hero-email:hover{color:var(--primary-dark);border-color:var(--primary-dark)}

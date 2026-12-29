@@ -4,8 +4,9 @@
   <img width="100%" src="https://capsule-render.vercel.app/api?type=waving&height=290&section=header&color=0:0f172a,100:1d4ed8&text=CHOI%20MINSU&fontColor=ffffff&fontSize=48&fontAlignY=36&desc=AI%20Engineering%20%7C%20Models%20to%20Services&descSize=19&descAlignY=58" alt="CHOI MINSU — AI Engineering" />
 
   <p>협성대학교 컴퓨터공학과 · 2027.02 졸업 예정</p>
-  <p>가치 있는 AI로, <b>가치를 만드는 개발자</b>입니다.<br/>
-  모델 파인튜닝부터 LLM 서비스 개발, 배포까지 직접 합니다.</p>
+  <p>AI 서비스 개발자<br/>
+  <b>문제를 먼저 정의하고, AI로 풉니다.</b><br/>
+  무엇이 불편한지부터 찾고, 맞는 기술을 골라 서비스로 완성합니다.</p>
   <p>
     <a href="https://kimps005.github.io/kimps005/" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/PORTFOLIO-VIEW%20WEBSITE-2563EB?style=for-the-badge&logo=googlechrome&logoColor=white" alt="웹 포트폴리오 바로가기"/></a>
   </p>
