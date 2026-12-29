@@ -221,6 +221,16 @@
 .pd-arch-scroll{overflow-x:auto}
 .pd-arch svg{display:block;width:100%;min-width:700px;height:auto;font-family:"Noto Sans KR",var(--body)}
 .pd-arch figcaption{display:flex;align-items:center;gap:8px;margin-top:16px;font-size:14px;color:var(--pd-sub)}
-.pd-arch figcaption i{width:14px;height:14px;border:2px solid var(--primary);border-radius:4px;background:#EFF6FF}
-.pd-arch figcaption span{display:none;margin-left:auto}
-@media(max-width:760px){.pd-arch figcaption span{display:inline}}
+.pd-arch figcaption{display:none}
+@media(max-width:760px){.pd-arch figcaption{display:block}}
+.pd-models td:first-child{white-space:nowrap}
+.pd-models td:nth-child(2){min-width:196px}
+@media(max-width:760px){
+  .pd-models,.pd-models tbody,.pd-models tr,.pd-models td,.pd-models caption{display:block}
+  .pd-models thead{display:none}
+  .pd-models tr{padding:16px 0;border-bottom:1px solid var(--pd-rule)}
+  .pd-models td{padding:0;border:0}
+  .pd-models td:first-child{font-size:16px}
+  .pd-models td:nth-child(2){margin:2px 0 6px;color:var(--pd-sub)}
+  .pd-models td:nth-child(2) br{display:none}
+}
