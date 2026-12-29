@@ -5,7 +5,7 @@
 
   <p>협성대학교 컴퓨터공학과 · 2027.02 졸업 예정</p>
   <p>AI 서비스 개발자<br/>
-  <b>문제를 먼저 정의하고, AI로 풉니다.</b><br/>
+  <b>좋은 AI는 문제 정의에서 시작합니다.</b><br/>
   무엇이 불편한지부터 찾고, 맞는 기술을 골라 서비스로 완성합니다.</p>
   <p>
     <a href="https://kimps005.github.io/kimps005/" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/PORTFOLIO-VIEW%20WEBSITE-2563EB?style=for-the-badge&logo=googlechrome&logoColor=white" alt="웹 포트폴리오 바로가기"/></a>
