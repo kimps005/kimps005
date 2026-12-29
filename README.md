@@ -88,7 +88,7 @@
 - **서비스:** FastAPI 분석 API, Flutter 클라이언트, Hugging Face 분류 모델 공개
 - **평가 개선:** 데이터 중복 가능성을 점검하고 120개 하위 유형 기준 그룹 분할 및 3개 학습 시드 재평가
 - **모델 성능:** 7개 *문자 카테고리 분류* Accuracy **96.18 ± 0.21%**, Macro-F1 **96.15 ± 0.21%**
-- **추론 최적화:** FP32 대비 INT8 동적 양자화로 파일 크기 **약 58%↓**, 단일 문자 p50 지연 **약 47%↓** (생성형 SMS 2,800건 로컬 벤치마크)
+- **추론 최적화:** FP32 대비 INT8 동적 양자화로 파일 크기 **약 58% 감소**, 단일 문자 p50 지연 **약 47% 감소** (생성형 SMS 2,800건 로컬 벤치마크)
 
 [GitHub](https://github.com/kimps005/CatchSmishing) · [서비스](https://catchsmishing.com) · [Hugging Face 모델](https://huggingface.co/kimps005/sms-category-model)
 
@@ -165,7 +165,7 @@
 
 | Date | Experience |
 | :-- | :-- |
-| **2026.11** | **Grand Prize (1st Place)** — Hackathon, *Pictory* |
+| **2026.11** | **Grand Prize (1st Place)** — Hackathon, *Pictory* (팀장) |
 | **2026.06.23 – 2026.08.21** | **애드인에듀 IT 아카데미** — 생성형 AI 활용 서비스 개발 프로젝트 포트폴리오 단기과정 (TEAM MECHU) |
 | **2021 – 2027.02** | **Computer Engineering**, Hyupsung University (Expected Graduation) |
 
