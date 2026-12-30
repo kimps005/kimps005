@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&family=Titillium+Web:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20261230-frame" />
+  <link rel="stylesheet" href="./styles.css?v=20261230-hero" />
   <script defer src="./script.js?v=20261229-copy"></script>
 </head>
 <body>
@@ -50,14 +50,15 @@
   <main class="main">
     <section class="section hero-section" id="about" aria-labelledby="hero-title">
       <div class="hero-body">
-        <div class="hero-head">
-          <h1 id="hero-title" class="hero-name">최민수</h1>
-          <p class="hero-role">AI 개발자</p>
-        </div>
-        <div class="hero-statement">
-          <p class="hero-lead">좋은 AI는 문제 정의에서 시작합니다.</p>
-          <p>무엇이 불편한지부터 찾고, 맞는 기술을 골라 서비스로 완성합니다.</p>
-        </div>
+        <!-- 사진: images/profile.webp 를 올린 뒤 아래 줄의 주석을 풀면 왼쪽에 표시됩니다.
+        <img class="hero-photo" src="./images/profile.webp" alt="최민수 프로필 사진" width="480" height="600" />
+        -->
+        <div class="hero-content">
+        <h1 id="hero-title" class="hero-title">
+          <span>좋은 AI는 문제 정의에서 시작합니다.</span>
+          <span>무엇이 불편한지부터 찾고, 맞는 기술을 골라</span>
+          <span>서비스로 완성하는 <b>AI 개발자 최민수</b>입니다.</span>
+        </h1>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#projects">프로젝트 보기</a>
           <a class="btn btn-secondary" href="https://github.com/kimps005" target="_blank" rel="noopener noreferrer"><img src="https://cdn.simpleicons.org/github/2563EB" alt="" width="17" height="17" />GitHub</a>
@@ -67,6 +68,7 @@
             <svg class="icon-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
             <span class="copy-status" role="status"></span>
           </button>
+        </div>
         </div>
       </div>
       <ul class="hero-skills" aria-label="핵심 역량"><li>LLM</li><li>RAG</li><li>데이터 전처리</li><li>파인튜닝</li><li>모델 경량화</li><li>서비스 배포</li></ul>
