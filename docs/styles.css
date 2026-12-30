@@ -494,3 +494,4 @@ button.hero-email{background:none;border-width:0 0 1px;border-radius:0;cursor:po
   .hero-actions .hero-email{margin:4px 0 0}
   .hero-skills{display:grid;grid-template-columns:repeat(3,auto);font-size:14px;padding-top:18px}
 }
+.section-skills .section-heading+.skills-simple-group{padding-top:6px}
