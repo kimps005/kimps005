@@ -438,7 +438,7 @@ button.hero-email{background:none;border-width:0 0 1px;border-radius:0;cursor:po
 .section-projects .project-visual{border-radius:16px;min-height:340px}
 .section-projects .project-visual-link{border-radius:16px;overflow:hidden}
 .section-projects .project-lead{font-size:16px;color:#5A6672}
-.section-projects .project-meta{font-size:14px;gap:6px}
+.section-projects .project-meta{font-size:14px;gap:6px;border-top:3px solid #9DB3DB;padding-top:20px}
 .section-projects .project-meta>div{grid-template-columns:68px 1fr}
 .section-projects .project-meta dt{font:700 13px/1.7 "Noto Sans KR",var(--body);letter-spacing:0;color:#8A96A3}
 .section-projects .project-meta dd{color:#2B333B}
