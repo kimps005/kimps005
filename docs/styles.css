@@ -499,9 +499,9 @@ button.hero-email{background:none;border-width:0 0 1px;border-radius:0;cursor:po
 .section-skills .section-heading+.skills-simple-group{padding-top:6px}
 
 /* first screen: photo on the left (when present), introduction on the right */
-.hero-body:has(.hero-photo){display:grid;grid-template-columns:clamp(190px,19vw,280px) minmax(0,1fr);gap:clamp(32px,4vw,64px);align-items:center}
+.hero-body:has(.hero-photo){display:grid;grid-template-columns:clamp(190px,22vw,380px) fit-content(100%);justify-content:space-between;gap:32px;align-items:center}
 .hero-photo{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:16px;background:#EEF3FA}
-.hero-title{margin:0 0 clamp(28px,4.8vh,44px);font:600 clamp(23px,2.25vw,34px)/1.6 "Noto Sans KR",var(--body);letter-spacing:-.035em;color:var(--ink);word-break:keep-all}
+.hero-title{margin:0 0 clamp(28px,4.8vh,44px);font:600 clamp(22px,2.25vw,38px)/1.6 "Noto Sans KR",var(--body);letter-spacing:-.035em;color:var(--ink);word-break:keep-all}
 .hero-title span{display:block}
 .hero-title b{font-weight:700;color:var(--primary);white-space:nowrap}
 @media(max-width:760px){
