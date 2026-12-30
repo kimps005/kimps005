@@ -511,3 +511,6 @@ button.hero-email{background:none;border-width:0 0 1px;border-radius:0;cursor:po
   .hero-title span{display:inline}
   .hero-title span:first-child{display:block;margin-bottom:8px}
 }
+/* photo not uploaded yet: keep its place on wide screens, take no space on phones */
+.hero-photo.is-empty{background:none}
+@media(max-width:760px){.hero-photo.is-empty{display:none}.hero-body:has(.hero-photo.is-empty){gap:0}}
