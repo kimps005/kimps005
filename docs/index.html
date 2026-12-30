@@ -240,7 +240,7 @@
             <div><dt>기간</dt><dd>2026.11</dd></div>
             <div><dt>인원</dt><dd>3명 (팀장)</dd></div>
             <div><dt>담당</dt><dd>AI 모델 구성 · 삽화 주인공 검증(판별·재생성·합성) · 한국어 낭독 · 동화 읽기 화면 · 로컬 이미지 모델 검증</dd></div>
-            <div class="is-result"><dt>트러블슈팅</dt><dd>삽화에 아이가 그린 주인공이 빠짐 → 프롬프트를 고치고, 완성된 그림을 AI로 확인해 다시 그리거나 원본 그림을 합성</dd></div>
+            <div class="is-result"><dt>트러블슈팅</dt><dd>FLUX.2 4B 양자화 모델 로드 실패 → 저장소에 텍스트 인코더 가중치가 빠진 것을 찾아, 공식 인코더를 NF4로 양자화해 연결하고 <span class="nw">8 GB</span> GPU에서 VRAM 약 <span class="nw">6 GB</span>로 구동</dd></div>
           </dl>
           <p class="project-award"><span aria-hidden="true">✦</span> 해커톤 대상 (전체 1위) · 2026.11</p>
           <div class="tech-chips"><span>Gemini API</span><span>FLUX.2</span><span>Azure TTS</span><span>Diffusers</span><span>Next.js</span><span>TypeScript</span><span>Supabase</span></div>
@@ -264,7 +264,7 @@
             <div><dt>기간</dt><dd>2026.06 – 2026.07</dd></div>
             <div><dt>인원</dt><dd>3명</dd></div>
             <div><dt>담당</dt><dd>SD-Turbo 이미지 생성 서버 · AI 생성 모드 화면 · 대기실 설정과 방장 위임 API</dd></div>
-            <div class="is-result"><dt>트러블슈팅</dt><dd>GPU가 인식되는데도 이미지 생성 실패 → 서버를 켤 때 실제 연산으로 GPU를 검사하고, 안 되면 CPU로 자동 전환</dd></div>
+            <div class="is-result"><dt>트러블슈팅</dt><dd>CUDA는 감지되지만 이미지 생성 실패 → PyTorch 빌드에 RTX 5060용 CUDA 커널이 없는 것을 찾고, 서버 시작 시 텐서 연산으로 검사해 CPU(fp32)로 자동 전환</dd></div>
           </dl>
           <div class="tech-chips"><span>SD-Turbo</span><span>Diffusers</span><span>PyTorch</span><span>FastAPI</span><span>Next.js</span><span>PostgreSQL</span></div>
           <div class="project-actions">
@@ -288,7 +288,7 @@
             <div><dt>기간</dt><dd>2026.06 – 2026.08</dd></div>
             <div><dt>인원</dt><dd>4명 (TEAM MECHU)</dd></div>
             <div><dt>담당</dt><dd>학습 데이터 수집·검증 시스템 · 실패 원인 분석 · 손실 함수 재설계와 VLA 모델 재학습</dd></div>
-            <div class="is-result"><dt>트러블슈팅</dt><dd>트레이는 집지만 서빙은 못 함 → 거리별 출력을 분석해 원인을 찾고 손실 함수를 바꿔 재학습, 50회 평가 서빙 성공 <span class="nw">26%</span>(방향 힌트 조건)</dd></div>
+            <div class="is-result"><dt>트러블슈팅</dt><dd>트레이는 집지만 서빙은 못 함 → 거리별 출력을 분석해 원인을 찾고 손실 함수를 바꿔 재학습, 50회 평가 서빙 성공 <span class="nw">26%</span></dd></div>
           </dl>
           <div class="tech-chips"><span>X-VLA</span><span>LeRobot</span><span>PyTorch</span><span>Qwen3-VL</span><span>Modal</span><span>Unity</span><span>C#</span></div>
           <div class="project-actions">
@@ -312,7 +312,7 @@
             <div><dt>기간</dt><dd>2026.10 – 2026.11</dd></div>
             <div><dt>인원</dt><dd>1명</dd></div>
             <div><dt>담당</dt><dd>1인 개발. 하차 순서 엔진 · Python 서버 · QR 모바일 웹 · Pleos 차량 앱(Kotlin)</dd></div>
-            <div class="is-result"><dt>트러블슈팅</dt><dd><span class="nw">10 km</span>가 넘는 구간이 있으면 하차 순서 비교 불가 → 빠진 구간만 다른 길찾기 API로 채워 해결</dd></div>
+            <div class="is-result"><dt>트러블슈팅</dt><dd>내비게이션 완료 이벤트가 오지 않아 <span class="nw">5초</span> 타임아웃 → 에뮬레이터 DNS를 복구하고, 주행 정보 이벤트로 목적지를 대조해 약 <span class="nw">1초</span> 만에 전달 확인</dd></div>
           </dl>
           <div class="tech-chips"><span>Python</span><span>Kakao Mobility API</span><span>Kotlin</span><span>Jetpack Compose</span><span>Pleos SDK</span><span>Supabase</span><span>Vercel</span></div>
           <div class="project-actions">
@@ -336,7 +336,7 @@
             <div><dt>기간</dt><dd>2026.11 – 2026.12</dd></div>
             <div><dt>인원</dt><dd>1명</dd></div>
             <div><dt>담당</dt><dd>1인 개발. LangGraph 에이전트 · 공시 RAG · 계산 엔진 · 근거 검사 · GPU 서빙 · 평가</dd></div>
-            <div class="is-result"><dt>트러블슈팅</dt><dd>GPU를 기다리는 동안 DB 연결이 모두 묶임 → 연산을 먼저 끝낸 뒤 DB에 연결하도록 순서를 바꾸고 회귀 테스트로 검증</dd></div>
+            <div class="is-result"><dt>트러블슈팅</dt><dd>GPU 임베딩을 기다리는 동안 DB 커넥션 풀 고갈 → 트랜잭션 안에 있던 추론을 밖으로 분리해 임베딩 중 점유 커넥션 <span class="nw">0개</span>, 회귀 테스트로 검증</dd></div>
           </dl>
           <div class="tech-chips"><span>LangGraph</span><span>Qwen</span><span>Gemini API</span><span>BGE-M3</span><span>PostgreSQL pgvector</span><span>Redis</span><span>FastAPI</span><span>Next.js</span><span>Docker</span></div>
           <div class="project-actions">

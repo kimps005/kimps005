@@ -109,7 +109,7 @@
           <h3><span class="pd-num">01</span>GPU가 인식되는데도 이미지 생성이 실패하던 문제</h3>
           <p class="pd-issue-lead">RTX 5060에서 <code>torch.cuda.is_available()</code>은 True였지만, 실제 연산 단계에서 오류가 나 생성 서버를 쓸 수 없었습니다.</p>
           <div class="pd-steps">
-            <div class="pd-step is-cause"><h4>원인</h4><ul><li><code>is_available()</code>은 GPU와 드라이버가 있는지만 알려 줌. 설치된 PyTorch에 RTX 5060(sm_120)용 연산 코드가 없어 실제 계산에서 실패</li></ul></div>
+            <div class="pd-step is-cause"><h4>원인</h4><ul><li><code>is_available()</code>은 GPU와 드라이버가 있는지만 알려 줌. 설치된 PyTorch 빌드에 RTX 5060(sm_120)용 CUDA 커널이 없어 실제 텐서 연산에서 실패</li></ul></div>
             <div class="pd-step is-fix"><h4>해결</h4><ul><li>서버를 켤 때 작은 연산을 직접 실행해 GPU를 검사하고, 실패하면 CPU로 전환</li><li>전환할 때 필요한 드라이버 버전과 PyTorch 설치 명령을 로그로 안내</li><li>CPU로 전환할 때 이미 받은 fp16 가중치를 fp32로 변환해 약 1.6 GB 모델을 다시 받지 않게 함</li></ul></div>
             <div class="pd-step is-result"><h4>결과</h4><ul><li>GPU가 맞지 않는 PC에서도 서버가 멈추지 않고, 상태 확인 API로 GPU와 CPU 중 어디서 실행 중인지 확인 가능</li><li>맞는 PyTorch(CUDA 12.8)를 설치한 RTX 5060에서는 GPU로 실행되는 것을 팀에서 확인</li><li>CPU는 실시간 게임에는 느려 비상용으로만 사용</li></ul></div>
           </div>

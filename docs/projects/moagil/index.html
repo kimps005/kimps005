@@ -108,21 +108,21 @@
         <section class="pd-section" id="troubleshooting" aria-labelledby="troubleshooting-title">
           <h2 id="troubleshooting-title">트러블슈팅</h2>
           <article class="pd-issue">
-          <h3><span class="pd-num">01</span>10 km가 넘는 목적지가 섞이면 하차 순서를 비교할 수 없던 문제</h3>
-          <p class="pd-issue-lead">서울에서 출발해 오이도에서 내리는 것처럼 먼 구간이 있으면 이동 시간표에 빈칸이 생겨, 어떤 순서가 빠른지 계산할 수 없었습니다.</p>
-          <div class="pd-steps">
-            <div class="pd-step is-cause"><h4>원인</h4><ul><li>여러 출발지를 한 번에 조회하는 Kakao API는 반경 10 km까지만 결과를 줌</li><li>범위를 벗어난 구간만 실패로 표시되고 요청 자체는 성공으로 돌아와, 구간마다 결과를 확인해야 빈칸을 알 수 있었음</li></ul></div>
-            <div class="pd-step is-fix"><h4>해결</h4><ul><li>가까운 구간은 그대로 한 번에 조회하고, 빈칸으로 남은 구간만 일반 길찾기 API로 채움</li><li>그래도 경로가 없으면 시간을 추정하지 않고, 위치를 도로 가까이 옮기라고 안내</li></ul></div>
-            <div class="pd-step is-result"><h4>결과</h4><ul><li>서울–오이도 실제 경로와 4명 24가지 순서 비교를 실제 API로 확인하고, 10 km 밖 구간을 회귀 테스트로 추가</li><li>먼 구간이 많을수록 API 호출이 늘어나는 한계는 남음</li></ul></div>
-          </div>
-        </article><article class="pd-issue">
-          <h3><span class="pd-num">02</span>Pleos 내비 경로 완료 콜백이 오지 않아 목적지 전달을 확인하지 못하던 문제</h3>
+          <h3><span class="pd-num">01</span>Pleos 내비 경로 완료 콜백이 오지 않아 목적지 전달을 확인하지 못하던 문제</h3>
           <p class="pd-issue-lead">차량 앱은 내비게이션이 목적지를 받았는지 확인한 뒤에만 하차 버튼을 풀도록 설계했는데, 확인 신호가 오지 않았습니다.</p>
           <div class="pd-steps">
             <div class="pd-step is-cause"><h4>원인</h4><ul><li>Pleos 에뮬레이터에서 <code>onRouteStarted</code> 뒤 완료 이벤트 <code>onRoutingCompleted</code>가 수신되지 않음</li><li>기본 에뮬레이터 DNS가 외부 도메인을 해석하지 못해 내비 서비스가 오프라인 상태</li></ul></div>
             <div class="pd-step is-try"><h4>시도</h4><ul><li>완료 콜백을 5초 기다리고 없으면 재시도 안내 → 경로 탐색 오류와 함께 매번 타임아웃</li></ul></div>
             <div class="pd-step is-fix"><h4>해결</h4><ul><li>AVD에 호스트 네트워크 DNS를 전달해 도메인 해석 복구</li><li>완료 이벤트 대신, 요청한 목적지와 이름·거리·시간이 일치하는 <code>onDrivingInfo</code>를 전달 확인 근거로 사용</li></ul></div>
             <div class="pd-step is-result"><h4>결과</h4><ul><li>목적지 전달 확인: 5초 타임아웃(실패) → QR로 등록한 오이도역(43,000 m / 2,520초) 약 1초 내 확인</li><li><code>onRoutingCompleted</code>는 여전히 미수신이라, 앱에서 이를 “완료”로 표기하지 않음</li></ul></div>
+          </div>
+        </article><article class="pd-issue">
+          <h3><span class="pd-num">02</span>10 km가 넘는 목적지가 섞이면 하차 순서를 비교할 수 없던 문제</h3>
+          <p class="pd-issue-lead">서울에서 출발해 오이도에서 내리는 것처럼 먼 구간이 있으면 이동 시간표에 빈칸이 생겨, 어떤 순서가 빠른지 계산할 수 없었습니다.</p>
+          <div class="pd-steps">
+            <div class="pd-step is-cause"><h4>원인</h4><ul><li>여러 출발지를 한 번에 조회하는 Kakao API는 반경 10 km까지만 결과를 줌</li><li>범위를 벗어난 구간만 실패로 표시되고 요청 자체는 성공으로 돌아와, 구간마다 결과를 확인해야 빈칸을 알 수 있었음</li></ul></div>
+            <div class="pd-step is-fix"><h4>해결</h4><ul><li>가까운 구간은 그대로 한 번에 조회하고, 빈칸으로 남은 구간만 일반 길찾기 API로 채움</li><li>그래도 경로가 없으면 시간을 추정하지 않고, 위치를 도로 가까이 옮기라고 안내</li></ul></div>
+            <div class="pd-step is-result"><h4>결과</h4><ul><li>서울–오이도 실제 경로와 4명 24가지 순서 비교를 실제 API로 확인하고, 10 km 밖 구간을 회귀 테스트로 추가</li><li>먼 구간이 많을수록 API 호출이 늘어나는 한계는 남음</li></ul></div>
           </div>
         </article>
         </section>
