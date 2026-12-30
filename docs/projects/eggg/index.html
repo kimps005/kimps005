@@ -81,7 +81,7 @@
         <section class="pd-section" id="model" aria-labelledby="model-title">
           <h2 id="model-title">데이터 &amp; 모델</h2>
           <h3 class="pd-subtitle">데이터</h3>
-          <p>학습·파인튜닝 없이 사전학습 모델 <b>stabilityai/sd-turbo</b>를 추론에만 사용합니다. 입력은 출제자가 그 자리에서 쓰는 자유 텍스트 프롬프트이고, 출제 제시어는 단어 DB에서 뽑습니다.</p>
+          <p>따로 학습하지 않고 사전학습 모델 <b>SD-Turbo</b>를 그대로 사용했습니다. 입력은 출제자가 게임 중에 쓰는 문장이고, 한글이면 영어로 번역해 모델에 넣습니다.</p>
           <h3 class="pd-subtitle">모델 선택과 비교</h3>
           <div class="pd-table-wrap"><table class="pd-table">
             <thead><tr><th>후보</th><th>실행 위치 · 설정</th><th>판단</th></tr></thead>
@@ -90,12 +90,10 @@
               <tr><td>SD-Turbo, CPU</td><td>GPU를 쓸 수 없으면 자동 전환, fp32</td><td>실시간 게임에는 느려 비상용으로만 사용</td></tr>
               <tr><td>Pollinations.ai 외부 API</td><td>별도 서버 없이 URL로 이미지 생성</td><td>조건부 대체 경로</td></tr>
             </tbody>
-            <caption>모델 가중치는 약 1.6 GB입니다. 생성기를 팩토리 함수 뒤로 분리해 다른 모델로 바꿀 수 있게 했습니다.</caption>
+            <caption>모델 가중치는 약 1.6 GB입니다.</caption>
           </table></div>
-          <h3 class="pd-subtitle">프롬프트 처리</h3>
-          <ul class="pd-points"><li>빈 프롬프트는 기본 문장으로 대체하고, 한글이 감지되면 deep-translator로 영어 번역 후 생성합니다(번역 실패 시 원문 사용).</li><li>SD-Turbo 권장값에 맞춰 CFG를 끄고(guidance_scale 0), 클라이언트가 보낸 step 수는 서버에서 다시 상한을 걸어 과도한 요청을 막습니다.</li><li>내부 API 라우트 버전에서는 번역 뒤 스타일 접미사(예: “cute kawaii cartoon … white background, game art”)를 붙여 게임 그림체를 맞췄습니다.</li></ul>
-          <h3 class="pd-subtitle">프롬프트 검열 · 정답 판정 · 한계</h3>
-          <ul class="pd-points"><li>프롬프트에 제시어를 그대로 쓰는 치팅은 공백 제거·소문자화 후 부분 문자열 일치로 막습니다. 번역 전 한글 기준이라 영어 표기나 동의어로는 우회됩니다.</li><li>정답 판정은 특수문자 제거 후 문자열 완전 일치입니다.</li><li>생성 그림을 보고 실제로 맞힌 비율 같은 품질 평가는 따로 기록하지 않았고, 팀 내 플레이 테스트로 정성적으로만 확인했습니다.</li></ul>
+          <h3 class="pd-subtitle">평가와 한계</h3>
+          <ul class="pd-points"><li>프롬프트에 정답을 그대로 쓰면 막지만, 영어나 비슷한 말로 바꿔 쓰는 것까지는 막지 못합니다.</li><li>그림 품질은 팀 플레이로만 확인했고, 그림을 보고 정답을 맞힌 비율은 측정하지 않았습니다.</li></ul>
         </section>
         <section class="pd-section" id="features" aria-labelledby="features-title">
           <h2 id="features-title">핵심 구현</h2>

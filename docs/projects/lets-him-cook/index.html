@@ -95,26 +95,26 @@
         <section class="pd-section" id="model" aria-labelledby="model-title">
           <h2 id="model-title">데이터 &amp; 모델</h2>
           <h3 class="pd-subtitle">데이터</h3>
-          <ul class="pd-points"><li><b>규모</b> 사람 시연 459편·50,679프레임. Hugging Face Hub의 <code>TeamMechu/serve-teleop-dataset</code>에 올려 1차·2차 모델이 같은 데이터로 학습했습니다.</li><li><b>입력과 출력</b> 입력은 현재 화면 1장, 직원 상태, 지시문(주문 번호와 손님 방향 힌트)입니다. 출력은 이동·시선 4가지 연속값과 상호작용 여부이며, 과거 화면은 입력하지 않습니다.</li><li><b>데이터 불균형</b> 상호작용 버튼을 누른 프레임은 전체의 2.12%, 빈 트레이 수거 데이터는 4.6%뿐이었습니다. 정작 중요한 순간의 예시가 부족했고, 이것이 이후 실패의 원인 중 하나였습니다.</li><li><b>평가 방식</b> 별도의 검증 데이터를 떼어 두지 않은 대신, 학습에 없던 상황을 Unity에서 새로 만들어 모델을 직접 실행한 결과로 성능을 판단했습니다.</li></ul>
+          <ul class="pd-points"><li><b>규모</b> 사람이 직접 조작한 시연 459편, 50,679프레임. 1차와 2차 모델을 같은 데이터로 학습했습니다.</li><li><b>입력과 출력</b> 현재 화면 1장, 직원 상태, 지시문을 받아 이동·시선 값과 상호작용 여부를 출력합니다.</li><li><b>데이터 불균형</b> 상호작용 버튼을 누른 프레임은 2.12%, 빈 트레이 수거 데이터는 4.6%뿐이었고, 이것이 이후 실패의 원인 중 하나였습니다.</li></ul>
           <h3 class="pd-subtitle">모델 선택과 비교</h3>
-          <p>카메라 화면과 지시문을 받아 행동을 출력하는 사전학습 모델 X-VLA(<code>lerobot/xvla-base</code>, 0.9B)를 시연 데이터로 파인튜닝했습니다. 2차 모델에서 바꾼 것은 두 가지입니다. 상호작용의 정답값을 0/1에서 0.05/0.95로 완화했고(05 DECISION 02), 학습 중 방향 힌트를 보여 주는 비율을 30%에서 90%로 올렸습니다.</p>
+          <p>화면과 지시문으로 행동을 출력하는 사전학습 모델 X-VLA(<code>lerobot/xvla-base</code>, 0.9B)를 파인튜닝했습니다. 2차 모델은 손실 함수를 바꾸고(05 DECISION 02), 방향 힌트를 보여 주는 비율을 30%에서 90%로 올렸습니다. 성능은 학습에 없던 상황을 Unity에서 직접 실행해 비교했습니다.</p>
           <div class="pd-table-wrap"><table class="pd-table">
-            <thead><tr><th>모델</th><th class="num">서빙 성공</th><th class="num">손님 1.2 m 이내 도달</th><th class="num">2.5 m 이내 서빙 시도</th><th class="num">서빙 시도 거리(중앙값)</th><th class="num">서빙+수거 모두 성공</th></tr></thead>
-            <tbody><tr><td>1차 모델 (기존 손실 함수)</td><td class="num">0/10, 2/10</td><td class="num">1–2/10</td><td class="num">0회</td><td class="num">8.88 m</td><td class="num">0/10</td></tr>
-            <tr class="is-ours"><td>2차 모델 (손실 함수 개선, 채택)</td><td class="num">3/10</td><td class="num">5/10</td><td class="num">3회</td><td class="num">4.11 m</td><td class="num">0/10</td></tr></tbody>
+            <thead><tr><th>모델</th><th class="num">서빙 성공</th><th class="num">손님 1.2 m 이내 도달</th><th class="num">2.5 m 이내 서빙 시도</th><th class="num">서빙+수거 모두 성공</th></tr></thead>
+            <tbody><tr><td>1차 모델 (기존 손실 함수)</td><td class="num">0/10, 2/10</td><td class="num">1–2/10</td><td class="num">0회</td><td class="num">0/10</td></tr>
+            <tr class="is-ours"><td>2차 모델 (손실 함수 개선, 채택)</td><td class="num">3/10</td><td class="num">5/10</td><td class="num">3회</td><td class="num">0/10</td></tr></tbody>
             <caption>방향 힌트를 준 조건에서 10회 실행한 결과입니다. 1차 모델은 같은 시나리오에서도 0/10과 2/10이 모두 나왔습니다.</caption>
           </table></div>
-          <h3 class="pd-subtitle">평가 결과 · 오류 분석</h3>
-          <ul class="pd-points"><li><b>평가 횟수를 늘린 결과</b> 2차 모델을 50회 실행하면 서빙 성공 13회(26%), 잘못된 배달 8회(16%)였습니다. 10회 평가에서 보인 1차 모델과의 차이는 통계적으로 유의하지 않아(Fisher exact p≈0.16), 개선 방향은 확인했지만 효과는 충분하지 않다고 판단했습니다.</li><li><b>방향 힌트를 뺀 결과</b> 같은 시나리오 10회에서 서빙 성공은 3회에서 1회로 줄고, 잘못된 배달은 0회에서 2회로 늘었습니다. 번호표만 바꿔 본 별도 실험에서도 맞는 방향으로 움직인 비율이 크게 표시한 번호표 8/16, 일반 번호표 5/16에 그쳐, 번호를 읽기보다 화면 구도에 의존한다고 봤습니다.</li><li><b>학습 데이터 점수와 실제 성능의 차이</b> 학습 데이터로 확인한 점수는 1차 모델(99/100)이 2차 모델(96/100)보다 높았지만, 실제 실행 결과는 반대였습니다. 그래서 모델은 Unity 실행 결과로만 골랐습니다.</li><li><b>다음 병목은 수거</b> 빈 트레이 수거만 따로 50회씩 평가한 결과, 힌트 유무와 관계없이 맞는 트레이를 집은 비율은 24%, 반납까지 마친 비율은 4%였습니다. 다른 물건을 집은 비율은 힌트가 있을 때 32%, 없을 때 48%였습니다(McNemar p≈0.115).</li></ul>
+          <h3 class="pd-subtitle">평가 결과</h3>
+          <ul class="pd-points"><li><b>50회로 늘린 결과</b> 2차 모델의 서빙 성공은 13회(26%)였습니다. 10회 평가에서 보인 1차 모델과의 차이는 통계적으로 유의하지 않아(p≈0.16), 개선이 충분하지 않다고 판단했습니다.</li><li><b>방향 힌트를 뺀 결과</b> 서빙 성공이 10회 중 3회에서 1회로 줄었습니다. 모델이 번호를 읽기보다 화면 구도에 의존한다고 봤습니다.</li><li><b>수거 결과</b> 빈 트레이 수거만 50회 평가하면 맞는 트레이를 집은 비율은 24%, 반납까지 마친 비율은 4%였습니다.</li></ul>
           <h3 class="pd-subtitle">작업을 단계별로 나눈 이후의 결과</h3>
-          <p>2차 모델에서는 번호 인식, 이동, 서빙 동작이 한꺼번에 실패해 원인을 나누기 어려웠습니다. 그래서 작업을 단계별로 나누고, 현재 단계를 모델에 알려 주는 방식으로 바꿨습니다. 최종 모델은 시연 1,110편으로 30,000 step 학습했고 방향 힌트는 사용하지 않습니다.</p>
+          <p>번호 인식, 이동, 서빙이 한꺼번에 실패해 원인을 나누기 어려웠습니다. 그래서 작업을 단계별로 나누고 현재 단계를 모델에 알려 주는 방식으로 바꿔, 시연 1,110편으로 최종 모델을 학습했습니다. 방향 힌트는 사용하지 않습니다.</p>
           <div class="pd-table-wrap"><table class="pd-table">
             <thead><tr><th>모델</th><th class="num">평가 횟수</th><th class="num">트레이 집기</th><th class="num">서빙 성공</th></tr></thead>
             <tbody><tr><td>파인튜닝하지 않은 원본 X-VLA</td><td class="num">100회</td><td class="num">0/100</td><td class="num">0/100</td></tr>
             <tr><td>단계별로 학습한 최종 모델 (팀에서 여러 조건으로 측정)</td><td class="num">10회씩 여러 차례</td><td class="num">0–10/10</td><td class="num">0–6/10</td></tr></tbody>
             <caption>두 모델은 전처리와 출력 구조가 다르고 최종 모델은 100회 평가를 하지 못해 엄밀한 비교는 아닙니다. 원본 모델의 <a class="pd-link" href="https://github.com/kimps005/lets-him-cook/blob/main/output/xvla_base_fsm_result_20260819_172828.json" target="_blank" rel="noopener noreferrer">100회 평가 원본</a></caption>
           </table></div>
-          <ul class="pd-points"><li><b>해석</b> 원본 모델이 한 번도 하지 못한 트레이 집기와 서빙을 최종 모델은 수행했습니다. 다만 10회마다 결과 차이가 커서 대표 성공률 하나로 말하기는 어렵습니다.</li><li><b>자동화 비중을 높인 구성</b> 이동은 길 찾기, 번호 읽기는 VLM, 트레이 집기는 코드로 처리하고 VLA는 마지막 접근과 서빙만 맡긴 구성은 34/50(68%) 성공했습니다. 팀에서 최종 모델 이전의 단계별 모델로 측정한 값이며, 모델 단독이 아닌 시스템 전체의 성공률입니다.</li></ul>
+          <ul class="pd-points"><li><b>코드와 VLM을 함께 쓴 구성</b> 이동은 길 찾기, 번호 읽기는 VLM, 트레이 집기는 코드가 맡고 VLA는 마지막 접근과 서빙만 맡긴 구성은 34/50(68%) 성공했습니다. 팀에서 최종 모델 이전의 단계별 모델로 측정한 값이며, 모델 단독이 아닌 시스템 전체의 성공률입니다.</li></ul>
         </section>
         <section class="pd-section" id="features" aria-labelledby="features-title">
           <h2 id="features-title">핵심 구현</h2>
