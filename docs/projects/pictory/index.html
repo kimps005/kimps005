@@ -128,7 +128,7 @@
           <h3><span class="pd-num">02</span>삽화 모델이 아이 그림 대신 다른 주인공을 그리던 문제</h3>
           <p class="pd-issue-lead">아이 그림을 참조로 줘도 이미지 모델이 그림을 무시하고 사람 아이나 다른 동물을 주인공으로 그리는 경우가 있었습니다.</p>
           <div class="pd-steps">
-            <div class="pd-step is-cause"><h4>원인</h4><ul><li>이미지 모델이 참조 그림을 무시하고 새 주인공을 만들어 내는 경우가 있음</li></ul></div>
+            <div class="pd-step is-cause"><h4>원인</h4><ul><li>프롬프트에 금지할 대상으로 적은 “girl, boy, child”가 오히려 그 대상을 그리게 만듦</li><li>프롬프트를 고쳐도 모델이 참조 그림을 항상 따른다는 보장은 없음</li></ul></div>
             <div class="pd-step is-try"><h4>시도</h4><ul><li>다른 주인공을 금지하며 “girl, boy, child”를 피할 대상으로 나열 → 오히려 그 단어가 대체 주인공을 그리도록 유도</li></ul></div>
             <div class="pd-step is-fix"><h4>해결</h4><ul><li>부정어를 빼고 “참조 이미지 0의 캐릭터가 크게, 한 번” 같은 긍정형 문장만 사용</li><li>생성 후 Gemini 비전으로 주인공 반영 여부 판별(검증기 장애 시 통과 처리) → 실패 시 강조 프롬프트로 1회 재생성 → 재실패 시 배경만 생성하고 원본 그림을 직접 합성</li></ul></div>
             <div class="pd-step is-result"><h4>결과</h4><ul><li>주인공이 빠진 삽화는 화면에 그대로 나가지 않고, 최종 장면에는 생성 또는 합성으로 아이 그림이 들어감</li></ul></div>

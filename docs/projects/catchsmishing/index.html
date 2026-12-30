@@ -118,6 +118,14 @@
             <div class="pd-step is-fix"><h4>해결</h4><ul><li><code>quantize_dynamic</code>으로 Linear 계층만 qint8로 변환(x86/fbgemm 엔진)해 state_dict로 배포</li><li>FP32/INT8을 별도 프로세스·스레드 1개·같은 데이터로 측정해 메모리·지연 비교가 섞이지 않게 함</li></ul></div>
             <div class="pd-step is-result"><h4>결과</h4><ul><li>모델 크기 −58% (426.58 → 178.56 MiB), 단일 추론 p50 −47% (370.97 → 196.40 ms) · p95 −51% (449.58 → 220.32 ms), 정확도 손실 −0.11%p</li><li>모델 준비 후 프로세스 메모리(RSS) 1,144.58 → 923.78 MiB (−19.3%)</li><li>배치 처리량 3.02 → 4.34 samples/s</li></ul></div>
           </div>
+        </article><article class="pd-issue">
+          <h3><span class="pd-num">02</span>배송 문자를 금융으로, 회의 문자를 일상으로 잘못 분류하던 문제</h3>
+          <p class="pd-issue-lead">유형이 틀리면 위험 표현을 고르는 기준과 URL 점수 가중치까지 함께 틀어져, 최종 위험도에 영향을 줬습니다.</p>
+          <div class="pd-steps">
+            <div class="pd-step is-cause"><h4>원인</h4><ul><li>틀린 문장을 모아 보니 배송 문자는 금융으로, 회의·미팅 문자는 일상으로 치우쳤음</li><li>템플릿으로 만든 학습 데이터에 이런 경계 문장이 부족했음</li></ul></div>
+            <div class="pd-step is-fix"><h4>해결</h4><ul><li>자주 틀리는 유형의 문장을 직접 써서 학습 데이터에만 추가</li><li>맞히기 쉬운 문장보다 헷갈리는 문장에 집중하도록 손실 함수를 Focal Loss로 변경</li><li>“배송”, “회의” 같은 단서가 있으면 해당 유형의 점수를 높이는 보정 추가</li></ul></div>
+            <div class="pd-step is-result"><h4>결과</h4><ul><li>7개 유형 분류 정확도 98.68%, 양자화 후 98.57%(생성 데이터 2,800건, 키워드 보정 포함)</li><li>보강 전 수치를 같은 조건으로 남기지 않아 개선 폭은 계산하지 못했고, 실제 문자로 검증하는 것이 다음 과제</li></ul></div>
+          </div>
         </article>
         </section>
         <section class="pd-section" id="retrospective" aria-labelledby="retrospective-title">

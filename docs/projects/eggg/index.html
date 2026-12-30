@@ -108,20 +108,12 @@
         <section class="pd-section" id="troubleshooting" aria-labelledby="troubleshooting-title">
           <h2 id="troubleshooting-title">트러블슈팅</h2>
           <article class="pd-issue">
-          <h3><span class="pd-num">01</span>최신 GPU에서 CUDA는 감지되는데 이미지 생성이 실패하던 문제</h3>
-          <p class="pd-issue-lead">RTX 5060(sm_120) 환경에서 GPU가 잡히는데도 실제 연산 단계에서 오류가 나 생성 서버를 쓸 수 없었습니다.</p>
+          <h3><span class="pd-num">01</span>GPU가 인식되는데도 이미지 생성이 실패하던 문제</h3>
+          <p class="pd-issue-lead">RTX 5060에서 <code>torch.cuda.is_available()</code>은 True였지만, 실제 연산 단계에서 오류가 나 생성 서버를 쓸 수 없었습니다.</p>
           <div class="pd-steps">
-            <div class="pd-step is-cause"><h4>원인</h4><ul><li><code>torch.cuda.is_available()</code>은 True지만, 설치된 PyTorch 빌드에 해당 GPU 아키텍처용 CUDA 커널이 없음</li><li>CPU로 바꾸려 하면 fp32 가중치를 새로 내려받아야 하는 비효율</li></ul></div>
-            <div class="pd-step is-fix"><h4>해결</h4><ul><li>기동 시 작은 텐서 연산을 실제로 돌려 커널 호환성을 확인하고, 실패하면 CPU fp32로 자동 전환</li><li>전환 시 필요한 드라이버(582.06 이상)·nightly cu130 빌드 설치 방법을 로그로 안내</li><li>CPU 모드에서도 캐시된 fp16 가중치를 불러와 fp32로 변환해 재다운로드 방지</li></ul></div>
-            <div class="pd-step is-result"><h4>결과</h4><ul><li>비호환 GPU에서도 서버가 CPU 모드로 생성 가능 상태를 유지하고, <code>/api/status</code>로 실행 장치 확인 가능</li></ul></div>
-          </div>
-        </article><article class="pd-issue">
-          <h3><span class="pd-num">02</span>버튼 클릭 효과음이 한 박자 늦게 들리던 문제</h3>
-          <p class="pd-issue-lead">빠르게 연속 클릭하면 효과음이 늦거나 밀려서 재생됐습니다.</p>
-          <div class="pd-steps">
-            <div class="pd-step is-cause"><h4>원인</h4><ul><li><code>&lt;audio&gt;</code> 엘리먼트 하나를 재사용하며 <code>currentTime</code>을 0으로 되감는 방식이라 매번 디코더 재탐색이 발생</li></ul></div>
-            <div class="pd-step is-fix"><h4>해결</h4><ul><li>click.mp3를 Web Audio API로 미리 디코딩해 버퍼로 보관</li><li>클릭마다 새 BufferSource 노드를 만들어 즉시 재생하고, GainNode로 효과음 볼륨·음소거 반영</li><li>버퍼 준비 전 극초반에는 기존 <code>&lt;audio&gt;</code> 재생으로 폴백</li></ul></div>
-            <div class="pd-step is-result"><h4>결과</h4><ul><li>되감기·재탐색 없이 클릭 시점에 바로 재생</li></ul></div>
+            <div class="pd-step is-cause"><h4>원인</h4><ul><li><code>is_available()</code>은 GPU와 드라이버가 있는지만 알려 줌. 설치된 PyTorch에 RTX 5060(sm_120)용 연산 코드가 없어 실제 계산에서 실패</li></ul></div>
+            <div class="pd-step is-fix"><h4>해결</h4><ul><li>서버를 켤 때 작은 연산을 직접 실행해 GPU를 검사하고, 실패하면 CPU로 전환</li><li>전환할 때 필요한 드라이버 버전과 PyTorch 설치 명령을 로그로 안내</li><li>CPU로 전환할 때 이미 받은 fp16 가중치를 fp32로 변환해 약 1.6 GB 모델을 다시 받지 않게 함</li></ul></div>
+            <div class="pd-step is-result"><h4>결과</h4><ul><li>GPU가 맞지 않는 PC에서도 서버가 멈추지 않고, 상태 확인 API로 GPU와 CPU 중 어디서 실행 중인지 확인 가능</li><li>맞는 PyTorch(CUDA 12.8)를 설치한 RTX 5060에서는 GPU로 실행되는 것을 팀에서 확인</li><li>CPU는 실시간 게임에는 느려 비상용으로만 사용</li></ul></div>
           </div>
         </article>
         </section>

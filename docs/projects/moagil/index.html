@@ -107,12 +107,12 @@
         <section class="pd-section" id="troubleshooting" aria-labelledby="troubleshooting-title">
           <h2 id="troubleshooting-title">트러블슈팅</h2>
           <article class="pd-issue">
-          <h3><span class="pd-num">01</span>무료 도로 경로 요청이 HTTP 500으로 실패하던 문제</h3>
-          <p class="pd-issue-lead">통행료 회피를 고르면 선택 순서의 상세 경로 조회가 서버 오류로 실패했습니다.</p>
+          <h3><span class="pd-num">01</span>10 km가 넘는 목적지가 섞이면 하차 순서를 비교할 수 없던 문제</h3>
+          <p class="pd-issue-lead">서울에서 출발해 오이도에서 내리는 것처럼 먼 구간이 있으면 이동 시간표에 빈칸이 생겨, 어떤 순서가 빠른지 계산할 수 없었습니다.</p>
           <div class="pd-steps">
-            <div class="pd-step is-cause"><h4>원인</h4><ul><li>Kakao 공식 명세상 <code>avoid</code>는 다중 출발지·다중 경유지 API 모두 문자열 배열인데, 다중 경유지 요청만 단일 문자열로 전송</li></ul></div>
-            <div class="pd-step is-fix"><h4>해결</h4><ul><li>두 요청 모두 <code>["toll"]</code> 배열로 통일하고 요청 본문을 검사하는 회귀 테스트 추가</li><li>Kakao가 통행료 0원을 돌려주지 않으면 무료 경로로 저장하지 않도록 거부</li></ul></div>
-            <div class="pd-step is-result"><h4>결과</h4><ul><li>같은 샘플 경로: HTTP 500 → 성공(통행료 0원)</li><li>통행료가 붙은 응답은 오류로 돌려보내 “무료”로 잘못 안내하지 않음</li></ul></div>
+            <div class="pd-step is-cause"><h4>원인</h4><ul><li>여러 출발지를 한 번에 조회하는 Kakao API는 반경 10 km까지만 결과를 줌</li><li>범위를 벗어난 구간만 실패로 표시되고 요청 자체는 성공으로 돌아와, 구간마다 결과를 확인해야 빈칸을 알 수 있었음</li></ul></div>
+            <div class="pd-step is-fix"><h4>해결</h4><ul><li>가까운 구간은 그대로 한 번에 조회하고, 빈칸으로 남은 구간만 일반 길찾기 API로 채움</li><li>그래도 경로가 없으면 시간을 추정하지 않고, 위치를 도로 가까이 옮기라고 안내</li></ul></div>
+            <div class="pd-step is-result"><h4>결과</h4><ul><li>서울–오이도 실제 경로와 4명 24가지 순서 비교를 실제 API로 확인하고, 10 km 밖 구간을 회귀 테스트로 추가</li><li>먼 구간이 많을수록 API 호출이 늘어나는 한계는 남음</li></ul></div>
           </div>
         </article><article class="pd-issue">
           <h3><span class="pd-num">02</span>Pleos 내비 경로 완료 콜백이 오지 않아 목적지 전달을 확인하지 못하던 문제</h3>

@@ -153,12 +153,12 @@
             <div class="pd-step is-result"><h4>결과</h4><ul><li>임베딩 호출 시점에 열린 DB 연결 0개 — 수정 전 코드에서 실패하고 수정 후 통과하는 회귀 테스트로 고정</li><li>두 번째 배치 실패 시 0행, 재시도 시 9행 적재(원자성 테스트 유지)</li></ul></div>
           </div>
         </article><article class="pd-issue">
-          <h3><span class="pd-num">02</span>답변 주장의 근거 표시가 틀리던 문제 (할루시네이션 검증 미통과)</h3>
-          <p class="pd-issue-lead">오프라인 검증기(가상 30문항, Judge qwen3.8-max)로 돌려 보니, 현재가 같은 단순 사실에도 “직접 원인”(direct) 표시를 붙이거나 근거에 없는 원인을 지어낸 주장이 많았습니다.</p>
+          <h3><span class="pd-num">02</span>공시 API 하나만 실패해도 계좌 진단 전체가 중단되던 문제</h3>
+          <p class="pd-issue-lead">신규 상장 종목이라 수급 자료가 없거나 DART가 오류를 내면, 다른 종목은 정상이어도 “계좌 분석을 완료할 수 없습니다”로 끝났습니다.</p>
           <div class="pd-steps">
-            <div class="pd-step is-cause"><h4>원인</h4><ul><li>답변 지시문에 direct 표시의 의미가 정의돼 있지 않았음</li><li>근거에 없는 원인(‘연속 순매도’, ‘기술적 저항선’)을 금지하는 규칙, 자료가 없거나 서로 다를 때 밝히라는 규칙이 없었음</li><li>런타임 검사는 숫자·번호만 보므로 이런 주장이 그대로 통과</li></ul></div>
-            <div class="pd-step is-fix"><h4>해결</h4><ul><li>direct는 인용한 뉴스·공시가 질문한 움직임의 원인을 직접 말할 때만 쓰도록 정의하고, 확신 계산도 같은 뜻으로 맞춤</li><li>근거 없는 원인 금지, 자료 부재·충돌 시 명시, 보유 종목 질문엔 평단·수익률·비중 기반 조건부 판단 규칙 추가</li><li>평가 과적합을 피하려고 검증 문항의 종목명·질문·숫자는 지시문에 넣지 않음</li></ul></div>
-            <div class="pd-step is-result"><h4>결과</h4><ul><li>표시 오류(mislabeled) 55 → 39건, contradicted·unsupported 5 → 4건</li><li>질문의 부분에 답한 비율 86.36% → 97.73% (기준 95% 통과)</li><li>입력에 없는 숫자 0 → 1건으로 새로 발생, 기준(각 0건)은 아직 미통과 — 남은 사유는 direct 표시 30, fact 표시 8, 숫자 1, 기타 4건</li><li>두 실행 모두 qwen3.7-flash, 30문항 × 1회 축약 실행이며 운영 모델·3회 반복 검증은 미실시</li></ul></div>
+            <div class="pd-step is-cause"><h4>원인</h4><ul><li>모든 종목의 자료 수집을 <code>asyncio.TaskGroup</code> 하나로 묶어, 작업 하나가 실패하면 나머지도 모두 취소됨</li><li>공시 적재에 시간 제한이 없어, 응답이 느린 API 하나가 전체를 붙잡을 수 있었음</li></ul></div>
+            <div class="pd-step is-fix"><h4>해결</h4><ul><li>자료별로 실패를 따로 처리해, 실패한 자료의 점수만 비워 두고 화면에 경고 표시</li><li>시장 자료 수집은 9초, 공시 적재는 6초로 제한. 시간 안에 저장된 공시는 그대로 사용</li><li>계좌 잔고와 종목 정보처럼 없으면 진단할 수 없는 자료만 전체 실패로 처리</li></ul></div>
+            <div class="pd-step is-result"><h4>결과</h4><ul><li>수급·공시·재무제표가 동시에 실패해도 정상 종목은 끝까지 진단하고, 빠진 자료를 경고로 안내</li><li>수정 전 코드에서 실패하고 수정 후 통과하는 회귀 테스트 2개로 고정</li></ul></div>
           </div>
         </article>
         </section>
